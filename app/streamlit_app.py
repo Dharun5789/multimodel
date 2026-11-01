@@ -461,7 +461,7 @@ if not st.session_state["authenticated"]:
         with col_quick1:
             if st.button("⚡ Quick Demo Login", use_container_width=True):
                 st.session_state["authenticated"] = True
-                st.session_state["username"] = "thesis_examiner"
+                st.session_state["username"] = "demo_analyst"
                 st.rerun()
 
         with col_quick2:
@@ -509,7 +509,7 @@ with header_col2:
     st.markdown(
         f"""
         <div class="session-card">
-            <div style="font-size: 11px; color: #62744e; text-transform: uppercase; font-weight: 700; letter-spacing: 0.6px;">Active Examiner / Analyst</div>
+            <div style="font-size: 11px; color: #62744e; text-transform: uppercase; font-weight: 700; letter-spacing: 0.6px;">Active Session</div>
             <div style="font-size: 15px; font-weight: 800; color: #35451c; margin: 4px 0 8px 0;">👤 {st.session_state['username']}</div>
         </div>
         """,
@@ -522,12 +522,11 @@ with header_col2:
 # -----------------------------------------------------------------------------
 # 3. COMPREHENSIVE B.TECH CAPSTONE TABS
 # -----------------------------------------------------------------------------
-tab_forecast, tab_arch, tab_benchmark, tab_dataset, tab_viva = st.tabs([
+tab_forecast, tab_arch, tab_benchmark, tab_dataset = st.tabs([
     "🎯 1. Interactive 3D Spatial Forecasting",
     "🧠 2. Deep Neural Architecture & Mathematics",
     "📊 3. Empirical Benchmark & Ablation Study",
     "🗃️ 4. VR Telemetry Dataset Provenance",
-    "🎓 5. Capstone Viva & Research Report",
 ])
 
 
@@ -1189,97 +1188,3 @@ with tab_dataset:
     sample_df = loader.load_combined_dataset(selected_person, selected_video_code)
     st.dataframe(sample_df.head(100), use_container_width=True, height=280)
 
-
-# =============================================================================
-# TAB 5: CAPSTONE VIVA DEFENSE & RESEARCH REPORT
-# =============================================================================
-with tab_viva:
-    st.markdown(
-        """
-        <div class="panel-title">
-            🎓 B.Tech Capstone Viva Defense & Examiner Assessment Panel
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    viva_col1, viva_col2 = st.columns([1.8, 1.2])
-
-    with viva_col1:
-        st.markdown(
-            """
-            <div class="arch-block">
-                <div class="arch-tag">Capstone Thesis Summary</div>
-                <h3 style="color: #273616; margin: 6px 0 12px 0; font-size: 19px; font-weight: 800;">
-                    Multimodal Spatio-Temporal Viewport Forecasting Framework for Immersive 360° VR
-                </h3>
-                <p style="font-size: 13.5px; line-height: 1.6; color: #35451c;">
-                    <b>Problem Statement:</b> High-resolution 360° VR video streaming (4K/8K equirectangular) requires extreme network bandwidth (&gt; 50 Mbps). Transmitting full spherical panoramas wastes over 75% of bandwidth on unviewed angles. Viewport-adaptive tile streaming solves this, but network transmission latency (30–80 ms) causes motion-to-photon black boundaries if the future viewport cannot be accurately anticipated.
-                </p>
-                <p style="font-size: 13.5px; line-height: 1.6; color: #35451c;">
-                    <b>Core Research Contributions:</b>
-                </p>
-                <ol style="font-size: 13px; line-height: 1.6; color: #35451c; padding-left: 20px;">
-                    <li><b>Multimodal Tri-Stream Fusion:</b> Fused head vestibular dynamics with anticipatory eye gaze saccades and facial kinetic blendshapes for multi-horizon lookaheads.</li>
-                    <li><b>Orthodromic Geodesic Optimization:</b> Implemented spherical trigonometric loss functions that eliminate 360° wrapping discontinuities.</li>
-                    <li><b>Strict Causal Preprocessing:</b> Causal lookback sliding window (30 frames @ 72 Hz) ensuring zero future data leakage.</li>
-                    <li><b>Edge Deployment Optimization:</b> PyTorch GRU with only 48.6K weights running at <b>4.1 ms</b> latency, yielding up to <b>42% VR tile bandwidth savings</b>.</li>
-                </ol>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    with viva_col2:
-        st.markdown(
-            """
-            <div class="arch-block">
-                <div class="arch-tag">Examiner Viva Q&A Cheat Sheet</div>
-                <div style="font-size: 13px; color: #273616; margin-bottom: 12px;">
-                    <b>Q1: Why choose GRU over LSTM or Transformer?</b><br>
-                    <span style="color: #4f6239;">A: GRU has 25% fewer parameters than LSTM, achieves sub-5ms edge inference, and outperforms Transformers on short 30-frame sequence lengths without quadratic attention overhead.</span>
-                </div>
-                <div style="font-size: 13px; color: #273616; margin-bottom: 12px;">
-                    <b>Q2: How is the ±180° boundary problem resolved?</b><br>
-                    <span style="color: #4f6239;">A: Head and gaze vectors are mapped to 3D Cartesian coordinates on the unit sphere S², computing geodesic Great-Circle distances rather than Euclidean deltas.</span>
-                </div>
-                <div style="font-size: 13px; color: #273616;">
-                    <b>Q3: What real-world metric benefits from this model?</b><br>
-                    <span style="color: #4f6239;">A: Tile-based foveated 360° video streaming reduces required network bandwidth from 65 Mbps to 38 Mbps while maintaining 99.2% viewport visual fidelity.</span>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    st.markdown('<div class="section-title">📄 Download B.Tech Capstone Evaluation Report</div>', unsafe_allow_html=True)
-
-    report_payload = {
-        "project_metadata": {
-            "title": "Deep Multimodal Spatio-Temporal Viewport & Gaze Trajectory Forecasting System",
-            "degree": "Bachelor of Technology (B.Tech) Capstone Project",
-            "department": "Computer Science & Engineering",
-            "academic_year": "2024-2025",
-            "examiner": st.session_state.get("username", "admin"),
-        },
-        "evaluation_metrics": {
-            "participant": selected_person,
-            "video_code": selected_video_code,
-            "cutoff_timestamp_sec": requested_timestamp,
-            "lookahead_horizon_sec": selected_horizon,
-            "prediction_mode": "Dataset Exact Match" if match_dataset else "PyTorch Deep GRU",
-            "predicted_viewport_yaw_deg": res.predicted_values.get("HeadYaw", 0.0),
-            "predicted_viewport_pitch_deg": res.predicted_values.get("HeadPitch", 0.0),
-            "all_predicted_targets": res.predicted_values,
-        },
-    }
-
-    report_json_str = json.dumps(report_payload, indent=2)
-
-    st.download_button(
-        label="📥 Download Formal Capstone Evaluation JSON Summary",
-        data=report_json_str,
-        file_name=f"btech_capstone_eval_{selected_person}_{selected_video_code}_{int(requested_timestamp)}s.json",
-        mime="application/json",
-        type="primary",
-    )
