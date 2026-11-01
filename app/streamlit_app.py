@@ -28,7 +28,6 @@ from src.predictor import TimestampPredictor, PredictionResult
 from src.trainer import SAVED_MODELS_DIR
 from src.visualization import (
     plot_3d_viewport_sphere,
-    plot_temporal_trajectory,
     plot_multimodal_radar,
     plot_benchmark_comparison,
 )
@@ -763,10 +762,9 @@ with tab_forecast:
         # ---------------------------------------------------------------------
         st.markdown('<div class="section-title">🌐 Real-Time 3D Viewport Orientation & Multimodal Activation Radar</div>', unsafe_allow_html=True)
         
-        # Load historical and future slice from dataset for high-fidelity visualization
+        # Load historical slice from dataset for high-fidelity 3D visualization
         full_df = loader.load_combined_dataset(selected_person, selected_video_code)
         hist_df = full_df[full_df["PlaybackTime"] <= requested_timestamp].tail(30).copy()
-        fut_df = full_df[(full_df["PlaybackTime"] > requested_timestamp) & (full_df["PlaybackTime"] <= requested_timestamp + selected_horizon + 0.15)].head(20).copy()
 
         pred_yaw = res.predicted_values.get("HeadYaw", 0.0)
         pred_pitch = res.predicted_values.get("HeadPitch", 0.0)
@@ -804,21 +802,6 @@ with tab_forecast:
             )
             radar_fig = plot_multimodal_radar(res.predicted_values)
             st.plotly_chart(radar_fig, use_container_width=True)
-
-        # ---------------------------------------------------------------------
-        # 2D TEMPORAL KINEMATICS TRAJECTORY WAVEFORM
-        # ---------------------------------------------------------------------
-        st.markdown('<div class="section-title">📈 Temporal Kinematics Waveform (History Window + Forecast Horizon)</div>', unsafe_allow_html=True)
-        wave_fig = plot_temporal_trajectory(
-            history_df=hist_df,
-            pred_timestamp=res.target_timestamp,
-            pred_yaw=pred_yaw,
-            pred_pitch=pred_pitch,
-            pred_gaze_yaw=pred_gaze_yaw,
-            pred_gaze_pitch=pred_gaze_pitch,
-            future_df=fut_df,
-        )
-        st.plotly_chart(wave_fig, use_container_width=True)
 
         # ---------------------------------------------------------------------
         # GROUPED PREDICTION TARGET METRICS
