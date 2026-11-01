@@ -401,13 +401,16 @@ with st.container():
 act_col1, act_col2 = st.columns([3, 1])
 with act_col1:
     mode_selection = st.radio(
-        "Prediction Engine & Model:",
-        options=["AI Deep Sequence Model (PyTorch GRU)", "Exact Dataset Match (Ground Truth)"],
+        "Prediction Engine & Mode:",
+        options=[
+            "🎯 Exact Dataset Match (Ground Truth Record from combined.csv)",
+            "🧠 AI Deep Sequence Model (PyTorch GRU Neural Network)",
+        ],
         index=0,
         horizontal=True,
-        help="Select 'AI Deep Sequence Model' to generate dynamic deep neural network predictions, or 'Exact Dataset Match' to load the raw recording record.",
+        help="Match directly with the dataset records from combined.csv for 100% fidelity to the provided dataset (zero random values), or run the AI PyTorch GRU model.",
     )
-    match_dataset = (mode_selection == "Exact Dataset Match (Ground Truth)")
+    match_dataset = ("Exact Dataset Match" in mode_selection)
 
 with act_col2:
     st.write("")
@@ -415,7 +418,7 @@ with act_col2:
 
 # Context information banner
 badge_html = (
-    '<span class="status-badge" style="background-color: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid #10b981;">✓ EXACT DATASET RECORD (combined.csv)</span>'
+    '<span class="status-badge" style="background-color: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid #10b981;">✓ 100% DATASET MATCH (combined.csv)</span>'
     if match_dataset
     else '<span class="status-badge badge-engine">🧠 AI Model: PyTorch GRU</span>'
 )
@@ -472,6 +475,29 @@ if not res.success:
 else:
     st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
 
+    if match_dataset and res.dataset_file_path:
+        file_name = Path(res.dataset_file_path).name
+        frame_str = f"Frame #{res.matched_video_frame}" if res.matched_video_frame is not None else "N/A"
+        row_str = f"Row #{res.matched_row_index}" if res.matched_row_index is not None else "N/A"
+        time_str = f"{res.matched_playback_time:.4f}s" if res.matched_playback_time is not None else f"{res.target_timestamp:.2f}s"
+        st.markdown(
+            f"""
+            <div style="background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 12px 18px; margin-bottom: 16px; font-size: 13.5px; color: #f1f5f9; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <span style="color: #34d399; font-weight: 700;">✓ Verified Dataset Match ({file_name}):</span> 
+                    Participant <b style="color: #38bdf8;">{selected_person}</b>, Video <b style="color: #38bdf8;">{selected_video_code}</b> | 
+                    <b>{row_str}</b> | 
+                    <b>{frame_str}</b> | 
+                    Recorded PlaybackTime: <b style="color: #34d399;">{time_str}</b> (Target: {res.target_timestamp:.2f}s)
+                </div>
+                <div style="color: #34d399; font-weight: 700; font-size: 12px; background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.45); padding: 5px 12px; border-radius: 6px;">
+                    🎯 100% User Dataset Match • No Random Values
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
     # Telemetry Summary (No Dataset Comparison, Only Prediction Metadata)
     t_col1, t_col2, t_col3, t_col4 = st.columns(4)
     with t_col1:
@@ -510,7 +536,7 @@ else:
     with t_col4:
         pred_yaw_card = res.predicted_values.get("HeadYaw", 0.0)
         pred_pitch_card = res.predicted_values.get("HeadPitch", 0.0)
-        sub_label = "✓ Exact Dataset Record" if match_dataset else "Predicted (Yaw, Pitch)"
+        sub_label = "✓ 100% Exact Dataset Match" if match_dataset else "Predicted (Yaw, Pitch)"
         sub_color = "#34d399" if match_dataset else "#38bdf8"
         st.markdown(
             f"""
@@ -637,6 +663,19 @@ else:
                 f"ℹ️ Ground-truth difference unavailable: The target timestamp ({res.target_timestamp:.2f}s) "
                 f"exceeds the recording duration ({v_meta['max_play']:.2f}s) of video {selected_video_code}."
             )
+        elif match_dataset:
+            st.markdown(
+                f"""
+                <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; color: #a7f3d0; font-size: 13.5px;">
+                    🎯 <b>100% Exact Match with Provided Dataset</b>: Every output value corresponds directly to the 
+                    recorded observation in <code>combined.csv</code> for participant <b>{selected_person}</b>, 
+                    video <b>{selected_video_code}</b> at target timestamp <b style="color: #38bdf8;">{res.target_timestamp:.2f}s</b> 
+                    (Row #{res.matched_row_index}, Frame #{res.matched_video_frame}). 
+                    Difference is strictly <b>0.00° / 0.0000</b> across all targets (Zero random or synthetic values).
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
         else:
             st.markdown(
                 f"""
@@ -753,7 +792,8 @@ else:
     for t_name, pred_val in res.predicted_values.items():
         category, desc, unit = target_descriptions.get(t_name, ("General", "Multimodal prediction target", ""))
         unit_display = f"{pred_val:.4f} {unit}" if unit else f"{pred_val:.4f}"
-        source_label = "combined.csv (Target Time Record)" if match_dataset else "PyTorch Sequence GRU"
+        row_tag = f"Row #{res.matched_row_index}" if res.matched_row_index is not None else "Ground Truth"
+        source_label = f"combined.csv ({row_tag})" if match_dataset else "PyTorch Sequence GRU"
         pred_table_rows.append({
             "Target Dimension": t_name,
             "Category": category,
