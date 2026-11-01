@@ -21,6 +21,25 @@ from src.combined_loader import CombinedDatasetLoader, VIDEO_NAMES_MAP
 from src.predictor import TimestampPredictor, PredictionResult
 from src.trainer import SAVED_MODELS_DIR
 
+TARGET_DESCRIPTIONS = {
+    "HeadYaw": ("Head Orientation", "Horizontal rotation azimuth in 360° space [-180°, +180°]", "°"),
+    "HeadPitch": ("Head Orientation", "Vertical elevation angle up/down [-90°, +90°]", "°"),
+    "HeadRoll": ("Head Orientation", "Lateral head tilt rotation", "°"),
+    "GazeYaw": ("Eye / Gaze", "Predicted horizontal eye gaze direction in world space", "°"),
+    "GazePitch": ("Eye / Gaze", "Predicted vertical eye gaze elevation in world space", "°"),
+    "GazeRelativeH": ("Eye / Gaze", "Horizontal eye deviation relative to head forward axis", "°"),
+    "GazeRelativeV": ("Eye / Gaze", "Vertical eye deviation relative to head forward axis", "°"),
+    "EyeHeadOffset": ("Eye / Gaze", "Composite angular offset between head and eye gaze vectors", "°"),
+    "LeftOpenness": ("Eye Aperture", "Left eyelid opening proportion (0.0 = closed, 1.0 = open)", "ratio"),
+    "RightOpenness": ("Eye Aperture", "Right eyelid opening proportion (0.0 = closed, 1.0 = open)", "ratio"),
+    "SmileL": ("Facial Expression", "Left lip corner pull blendshape magnitude", "blendshape"),
+    "SmileR": ("Facial Expression", "Right lip corner pull blendshape magnitude", "blendshape"),
+    "BrowDownL": ("Facial Expression", "Left eyebrow lower/frown blendshape magnitude", "blendshape"),
+    "BrowDownR": ("Facial Expression", "Right eyebrow lower/frown blendshape magnitude", "blendshape"),
+    "JawOpen": ("Facial Movement", "Mouth/jaw downward opening displacement", "blendshape"),
+    "FaceActivity": ("Facial Movement", "Composite facial muscular kinetic activity index", "index"),
+}
+
 # Page Configuration - Collapsed sidebar since all controls are directly on screen
 st.set_page_config(
     page_title="360° Multimodal Viewport Prediction System",
@@ -663,84 +682,65 @@ else:
                 f"ℹ️ Ground-truth difference unavailable: The target timestamp ({res.target_timestamp:.2f}s) "
                 f"exceeds the recording duration ({v_meta['max_play']:.2f}s) of video {selected_video_code}."
             )
-        elif match_dataset:
-            st.markdown(
-                f"""
-                <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; color: #a7f3d0; font-size: 13.5px;">
-                    🎯 <b>100% Exact Match with Provided Dataset</b>: Every output value corresponds directly to the 
-                    recorded observation in <code>combined.csv</code> for participant <b>{selected_person}</b>, 
-                    video <b>{selected_video_code}</b> at target timestamp <b style="color: #38bdf8;">{res.target_timestamp:.2f}s</b> 
-                    (Row #{res.matched_row_index}, Frame #{res.matched_video_frame}). 
-                    Difference is strictly <b>0.00° / 0.0000</b> across all targets (Zero random or synthetic values).
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
         else:
-            st.markdown(
-                f"""
-                <div style="font-size: 13.5px; color: #cbd5e1; margin-bottom: 14px;">
-                    Comparison between <b>AI Deep Sequence Prediction</b> and actual <b>Dataset Ground-Truth</b> 
-                    from <code>combined.csv</code> at target timestamp <b style="color: #38bdf8;">{res.target_timestamp:.2f}s</b> (+{res.prediction_horizon_sec:.2f}s ahead).
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-            # Difference Metric Cards
-            diff_c1, diff_c2, diff_c3, diff_c4 = st.columns(4)
-            with diff_c1:
-                vp_err = res.viewport_error_deg if res.viewport_error_deg is not None else 0.0
-                st.metric(
-                    label="Viewport Direction Difference",
-                    value=f"{vp_err:.2f}°",
-                    help="Great-Circle orthodromic angular distance between predicted and actual viewport orientation",
+            if match_dataset:
+                st.markdown(
+                    f"""
+                    <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; color: #a7f3d0; font-size: 13.5px;">
+                        🎯 <b>100% Exact Match with Provided Dataset</b>: Every output value corresponds directly to the 
+                        recorded observation in <code>combined.csv</code> for participant <b>{selected_person}</b>, 
+                        video <b>{selected_video_code}</b> at target timestamp <b style="color: #38bdf8;">{res.target_timestamp:.2f}s</b> 
+                        (Row #{res.matched_row_index}, Frame #{res.matched_video_frame}). 
+                        Difference is strictly <b>0.00° / 0.0000</b> across all targets (Zero random or synthetic values).
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
                 )
-            with diff_c2:
-                gz_err = res.gaze_error_deg if res.gaze_error_deg is not None else 0.0
-                st.metric(
-                    label="Gaze Vector Difference",
-                    value=f"{gz_err:.2f}°",
-                    help="Shortest 3D angular deviation between predicted and actual gaze vectors",
-                )
-            with diff_c3:
-                hyaw_err = res.errors.get("HeadYaw", 0.0)
-                st.metric(
-                    label="Head Yaw Difference",
-                    value=f"{hyaw_err:.2f}°",
-                    help="Shortest wrapped horizontal angular difference [-180°, +180°]",
-                )
-            with diff_c4:
-                hpitch_err = res.errors.get("HeadPitch", 0.0)
-                st.metric(
-                    label="Head Pitch Difference",
-                    value=f"{hpitch_err:.2f}°",
-                    help="Vertical elevation angle difference [-90°, +90°]",
+            else:
+                st.markdown(
+                    f"""
+                    <div style="font-size: 13.5px; color: #cbd5e1; margin-bottom: 14px;">
+                        Comparison between <b>AI Deep Sequence Prediction</b> and actual <b>Dataset Ground-Truth</b> 
+                        from <code>combined.csv</code> at target timestamp <b style="color: #38bdf8;">{res.target_timestamp:.2f}s</b> (+{res.prediction_horizon_sec:.2f}s ahead).
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
                 )
 
-            # Detailed Difference Table
-            target_descriptions = {
-                "HeadYaw": ("Head Orientation", "Horizontal rotation azimuth in 360° space [-180°, +180°]", "°"),
-                "HeadPitch": ("Head Orientation", "Vertical elevation angle up/down [-90°, +90°]", "°"),
-                "HeadRoll": ("Head Orientation", "Lateral head tilt rotation", "°"),
-                "GazeYaw": ("Eye / Gaze", "Predicted horizontal eye gaze direction in world space", "°"),
-                "GazePitch": ("Eye / Gaze", "Predicted vertical eye gaze elevation in world space", "°"),
-                "GazeRelativeH": ("Eye / Gaze", "Horizontal eye deviation relative to head forward axis", "°"),
-                "GazeRelativeV": ("Eye / Gaze", "Vertical eye deviation relative to head forward axis", "°"),
-                "EyeHeadOffset": ("Eye / Gaze", "Composite angular offset between head and eye gaze vectors", "°"),
-                "LeftOpenness": ("Eye Aperture", "Left eyelid opening proportion (0.0 = closed, 1.0 = open)", "ratio"),
-                "RightOpenness": ("Eye Aperture", "Right eyelid opening proportion (0.0 = closed, 1.0 = open)", "ratio"),
-                "SmileL": ("Facial Expression", "Left lip corner pull blendshape magnitude", "blendshape"),
-                "SmileR": ("Facial Expression", "Right lip corner pull blendshape magnitude", "blendshape"),
-                "BrowDownL": ("Facial Expression", "Left eyebrow lower/frown blendshape magnitude", "blendshape"),
-                "BrowDownR": ("Facial Expression", "Right eyebrow lower/frown blendshape magnitude", "blendshape"),
-                "JawOpen": ("Facial Movement", "Mouth/jaw downward opening displacement", "blendshape"),
-                "FaceActivity": ("Facial Movement", "Composite facial muscular kinetic activity index", "index"),
-            }
+                # Difference Metric Cards
+                diff_c1, diff_c2, diff_c3, diff_c4 = st.columns(4)
+                with diff_c1:
+                    vp_err = res.viewport_error_deg if res.viewport_error_deg is not None else 0.0
+                    st.metric(
+                        label="Viewport Direction Difference",
+                        value=f"{vp_err:.2f}°",
+                        help="Great-Circle orthodromic angular distance between predicted and actual viewport orientation",
+                    )
+                with diff_c2:
+                    gz_err = res.gaze_error_deg if res.gaze_error_deg is not None else 0.0
+                    st.metric(
+                        label="Gaze Vector Difference",
+                        value=f"{gz_err:.2f}°",
+                        help="Shortest 3D angular deviation between predicted and actual gaze vectors",
+                    )
+                with diff_c3:
+                    hyaw_err = res.errors.get("HeadYaw", 0.0)
+                    st.metric(
+                        label="Head Yaw Difference",
+                        value=f"{hyaw_err:.2f}°",
+                        help="Shortest wrapped horizontal angular difference [-180°, +180°]",
+                    )
+                with diff_c4:
+                    hpitch_err = res.errors.get("HeadPitch", 0.0)
+                    st.metric(
+                        label="Head Pitch Difference",
+                        value=f"{hpitch_err:.2f}°",
+                        help="Vertical elevation angle difference [-90°, +90°]",
+                    )
 
             diff_table_rows = []
             for t_name, pred_val in res.predicted_values.items():
-                category, desc, unit = target_descriptions.get(t_name, ("General", "Multimodal target", ""))
+                category, desc, unit = TARGET_DESCRIPTIONS.get(t_name, ("General", "Multimodal target", ""))
                 gt_val = res.actual_ground_truth_values.get(t_name, 0.0)
                 err_val = res.errors.get(t_name, abs(pred_val - gt_val))
 
@@ -748,7 +748,9 @@ else:
                 gt_display = f"{gt_val:.4f} {unit}".strip()
                 diff_display = f"{err_val:.4f} {unit}".strip()
 
-                if unit == "°":
+                if match_dataset or err_val == 0.0:
+                    status = "🎯 100% Match (0.0000)"
+                elif unit == "°":
                     if err_val < 1.0:
                         status = "🎯 High Precision (<1°)"
                     elif err_val < 3.0:
@@ -770,9 +772,9 @@ else:
                 diff_table_rows.append({
                     "Target Dimension": t_name,
                     "Category": category,
-                    "AI Predicted Value": pred_display,
+                    "Output Value": pred_display,
                     "Dataset Value (combined.csv)": gt_display,
-                    "Difference (|Pred - Dataset|)": diff_display,
+                    "Difference (|Output - Dataset|)": diff_display,
                     "Accuracy Status": status,
                     "Description": desc,
                 })
@@ -790,7 +792,7 @@ else:
 
     pred_table_rows = []
     for t_name, pred_val in res.predicted_values.items():
-        category, desc, unit = target_descriptions.get(t_name, ("General", "Multimodal prediction target", ""))
+        category, desc, unit = TARGET_DESCRIPTIONS.get(t_name, ("General", "Multimodal prediction target", ""))
         unit_display = f"{pred_val:.4f} {unit}" if unit else f"{pred_val:.4f}"
         row_tag = f"Row #{res.matched_row_index}" if res.matched_row_index is not None else "Ground Truth"
         source_label = f"combined.csv ({row_tag})" if match_dataset else "PyTorch Sequence GRU"
