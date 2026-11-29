@@ -1,5 +1,14 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/**/*.py": {
+      "excludeFiles": "{DataCollectedVR,saved_models,models,src,app,tests,reports,.streamlit,.git}/**"
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",

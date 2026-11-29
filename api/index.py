@@ -32,7 +32,7 @@ FALLBACK_HTML = """<!DOCTYPE html>
         <p>AI Deep Sequence Architecture for real-time viewport and trajectory prediction in immersive 360° virtual reality.</p>
         <div class="btn-group">
             <a class="btn btn-primary" href="https://360-multimodal-viewport-prediction-system.onrender.com" target="_blank" rel="noopener noreferrer">🚀 Launch Streamlit Dashboard</a>
-            <a class="btn btn-secondary" href="https://github.com/Dharun5789/Multi-Model" target="_blank" rel="noopener noreferrer">📂 View Source on GitHub</a>
+            <a class="btn btn-secondary" href="https://github.com/Dharun5789/multimodel" target="_blank" rel="noopener noreferrer">📂 View Source on GitHub</a>
         </div>
     </div>
 </body>
@@ -41,13 +41,14 @@ FALLBACK_HTML = """<!DOCTYPE html>
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path in ("/api", "/api/", "/api/health", "/api/status"):
+        clean_path = self.path.split("?", 1)[0].rstrip("/") or "/"
+        if clean_path in ("/api", "/api/health", "/api/status"):
             payload = json.dumps({
                 "status": "online",
                 "service": "360° Video Multimodal Viewport Prediction System API",
                 "architecture": "Dual-Stream GRU (72 Hz)",
                 "live_dashboard": "https://360-multimodal-viewport-prediction-system.onrender.com",
-                "repository": "https://github.com/Dharun5789/Multi-Model"
+                "repository": "https://github.com/Dharun5789/multimodel"
             }).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
