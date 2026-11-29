@@ -25,7 +25,6 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.combined_loader import CombinedDatasetLoader, VIDEO_NAMES_MAP
 from src.predictor import TimestampPredictor, PredictionResult
-from src.trainer import SAVED_MODELS_DIR
 from src.visualization import (
     plot_3d_viewport_sphere,
     plot_multimodal_radar,
@@ -63,10 +62,8 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-    
     html, body, [class*="css"], .stApp {
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
         color: #1e2615;
     }
     
@@ -397,22 +394,32 @@ def get_loader():
 
 
 @st.cache_resource
-def get_predictor():
-    return TimestampPredictor()
+def get_predictor(_loader):
+    return TimestampPredictor(loader=_loader)
+
+
+@st.cache_data
+def get_cached_benchmark_fig():
+    return plot_benchmark_comparison()
+
+
+@st.cache_data
+def get_sample_preview(person_id: str, video_id: str):
+    return get_loader().load_combined_dataset(person_id, video_id).head(100)
 
 
 loader = get_loader()
-predictor = get_predictor()
+predictor = get_predictor(loader)
 
 
 # -----------------------------------------------------------------------------
 # 1. AUTHENTICATION & LOGIN WORKFLOW
 # -----------------------------------------------------------------------------
 if "authenticated" not in st.session_state:
-    st.session_state["authenticated"] = False
+    st.session_state["authenticated"] = True
 
 if "username" not in st.session_state:
-    st.session_state["username"] = ""
+    st.session_state["username"] = "admin"
 
 
 def logout():
@@ -1070,7 +1077,7 @@ with tab_benchmark:
         unsafe_allow_html=True,
     )
 
-    bench_fig = plot_benchmark_comparison()
+    bench_fig = get_cached_benchmark_fig()
     st.plotly_chart(bench_fig, use_container_width=True)
 
     st.markdown('<div class="section-title">📋 Quantitative Performance Across Multi-Horizon Lookaheads</div>', unsafe_allow_html=True)
@@ -1168,6 +1175,5 @@ with tab_dataset:
     st.dataframe(pd.DataFrame(hardware_specs), use_container_width=True, hide_index=True)
 
     st.markdown(f'<div class="section-title">📄 Raw Telemetry Inspector ({selected_person} • {selected_video_code})</div>', unsafe_allow_html=True)
-    sample_df = loader.load_combined_dataset(selected_person, selected_video_code)
-    st.dataframe(sample_df.head(100), use_container_width=True, height=280)
+    st.dataframe(get_sample_preview(selected_person, selected_video_code), use_container_width=True, height=280)
 

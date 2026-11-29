@@ -13,7 +13,6 @@ from typing import Dict, List, Optional, Tuple, Union
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.preprocessing import StandardScaler
 
 # Default Feature Sets grounded in combined.csv
 DEFAULT_FEATURE_COLUMNS = [
@@ -73,6 +72,8 @@ class MultimodalPreprocessor:
         target_columns: Optional[List[str]] = None,
         use_circular_encoding: bool = True,
     ):
+        from sklearn.preprocessing import StandardScaler
+
         self.feature_columns = feature_columns or list(DEFAULT_FEATURE_COLUMNS)
         self.target_columns = target_columns or list(DEFAULT_TARGET_COLUMNS)
         self.use_circular_encoding = use_circular_encoding

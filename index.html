@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360° Multimodal Viewport Prediction System | AI Sequence Intelligence</title>
+    <meta name="description" content="AI Deep Sequence Architecture for real-time viewport and trajectory prediction in immersive 360° virtual reality.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #fbfdf9;
+            --bg-card: #ffffff;
+            --border-card: #d8e2cf;
+            --text-primary: #1e2615;
+            --text-secondary: #5c6e49;
+            --accent-olive: #556b2f;
+            --accent-olive-dark: #273616;
+            --accent-olive-light: #edf5e6;
+            --accent-border: #b9ccaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 18px;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(107, 142, 35, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(85, 107, 47, 0.09) 0%, transparent 45%),
+                linear-gradient(180deg, #fbfdf9 0%, #f4f7ee 100%);
+        }
+
+        .container {
+            max-width: 840px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 26px;
+            padding: 50px 44px;
+            box-shadow: 0 20px 48px -12px rgba(39, 54, 22, 0.12), 0 4px 14px rgba(39, 54, 22, 0.04);
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            border-radius: 9999px;
+            background: var(--accent-olive-light);
+            border: 1px solid var(--accent-border);
+            color: var(--accent-olive-dark);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-olive);
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(85, 107, 47, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 16px;
+            color: #243214;
+            letter-spacing: -0.6px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 16.5px;
+            line-height: 1.6;
+            margin-bottom: 34px;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 36px;
+            text-align: left;
+        }
+
+        @media (max-width: 640px) {
+            .grid { grid-template-columns: 1fr; }
+            .card { padding: 32px 22px; }
+            h1 { font-size: 26px; }
+        }
+
+        .metric-box {
+            background: #f7f9f2;
+            border: 1px solid #dce5d4;
+            border-radius: 16px;
+            padding: 20px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .metric-box:hover {
+            transform: translateY(-2px);
+            border-color: #8da46e;
+            box-shadow: 0 8px 20px -4px rgba(39, 54, 22, 0.08);
+        }
+
+        .metric-label {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            margin-bottom: 6px;
+        }
+
+        .metric-value {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--accent-olive-dark);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #465725 0%, #303e17 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 22px -3px rgba(48, 62, 23, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -3px rgba(48, 62, 23, 0.48);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #38481f;
+            border: 1.5px solid #c9d8bc;
+        }
+
+        .btn-secondary:hover {
+            background: #f3f7ed;
+            border-color: #556b2f;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 32px;
+            color: #6d7f5b;
+            font-size: 13.5px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--accent-olive-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                🎓 B.TECH FINAL YEAR CAPSTONE PROJECT • CSE DEPT • IEEE ARCHITECTURE
+            </div>
+
+            <h1>Deep Multimodal Spatio-Temporal Viewport & Gaze Trajectory Forecasting for Immersive 360° VR</h1>
+            
+            <p class="subtitle">
+                A Bachelor of Technology (B.Tech) capstone engineering framework utilizing dual-stream Gated Recurrent Units (GRU),
+                ocular gaze vectors, and facial blendshape dynamics to predict multi-horizon omnidirectional viewports for edge-accelerated VR streaming.
+            </p>
+
+            <div class="grid">
+                <div class="metric-box">
+                    <div class="metric-label">Neural Architecture</div>
+                    <div class="metric-value">Dual-Stream GRU</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Dataset Provenance</div>
+                    <div class="metric-value">350 VR Sessions</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Inference Latency</div>
+                    <div class="metric-value">&lt; 4.2 ms (Edge)</div>
+                </div>
+            </div>
+
+            <div class="cta-group">
+                <a class="btn btn-primary" href="https://360-multimodal-viewport-prediction-system.onrender.com" target="_blank" rel="noopener noreferrer">
+                    🚀 Launch Streamlit Dashboard (Render)
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/Dharun5789/Multi-Model" target="_blank" rel="noopener noreferrer">
+                    📂 View Source Code on GitHub
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            Built with PyTorch & Streamlit • Trained on 25 Participants across 14 360° VR Videos
+        </footer>
+    </div>
+</body>
+</html>

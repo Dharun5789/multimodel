@@ -19,10 +19,10 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.combined_loader import CombinedDatasetLoader
-from src.models import DeepSequenceModel, MachineLearningBaselineModel, PersistenceBaselineModel
-from src.preprocessor import MultimodalPreprocessor, DEFAULT_TARGET_COLUMNS
-from src.trainer import ModelTrainer, SAVED_MODELS_DIR
+from src.preprocessor import DEFAULT_TARGET_COLUMNS
 from src.utils import angular_difference_deg, orthodromic_angular_distance_deg, wrap_angle_deg
+
+SAVED_MODELS_DIR = PROJECT_ROOT / "saved_models"
 
 
 @dataclass
@@ -59,9 +59,13 @@ class PredictionResult:
 class TimestampPredictor:
     """Production predictor engine supporting Persistence, Random Forest, and Deep Sequence models."""
 
-    def __init__(self, saved_models_dir: Path = SAVED_MODELS_DIR):
+    def __init__(
+        self,
+        saved_models_dir: Path = SAVED_MODELS_DIR,
+        loader: Optional[CombinedDatasetLoader] = None,
+    ):
         self.saved_models_dir = Path(saved_models_dir)
-        self.loader = CombinedDatasetLoader()
+        self.loader = loader if loader is not None else CombinedDatasetLoader()
         self._loaded_models_cache: Dict[str, Any] = {}
 
     def _get_or_train_model(
@@ -71,20 +75,26 @@ class TimestampPredictor:
         horizon_sec: float,
         lookback_window: int = 30,
         model_type: str = "deep_gru",
-    ) -> Tuple[Any, MultimodalPreprocessor, Dict[str, Any]]:
-        """Loads cached model from disk, or trains on-demand if not yet saved."""
+    ) -> Tuple[Any, Any, Dict[str, Any]]:
+        """Loads cached model from disk on demand for the requested model_type."""
+        from src.models import (
+            DeepSequenceModel,
+            MachineLearningBaselineModel,
+            PersistenceBaselineModel,
+        )
+        from src.preprocessor import MultimodalPreprocessor
+
         norm_p = self.loader.normalize_person_id(person_id)
         norm_v, _ = self.loader.normalize_video_id(video_id)
         horizon_ms = int(round(horizon_sec * 1000))
 
         cache_key = f"{norm_p}_{norm_v}_h{horizon_ms}ms"
+        entry = self._loaded_models_cache.get(cache_key)
 
-        # Check if already in memory
-        if cache_key in self._loaded_models_cache:
-            entry = self._loaded_models_cache[cache_key]
+        if entry is not None and model_type in entry:
             return entry[model_type], entry["preprocessor"], entry["metadata"]
 
-        # Check if files exist on disk
+        # Resolve model artifact paths on disk
         meta_file = self.saved_models_dir / f"{cache_key}_metadata.json"
         prep_file = self.saved_models_dir / f"{cache_key}_preprocessor.joblib"
         rf_file = self.saved_models_dir / f"{cache_key}_rf_model.joblib"
@@ -124,28 +134,33 @@ class TimestampPredictor:
                     rf_file = self.saved_models_dir / f"{cb_key}_rf_model.joblib"
                     deep_file = self.saved_models_dir / f"{cb_key}_deep_model.pt"
 
-        # Load models from disk
-        with open(meta_file, "r", encoding="utf-8") as f:
-            meta = json.load(f)
-        meta["time_scale"] = time_scale
+        if entry is None:
+            with open(meta_file, "r", encoding="utf-8") as f:
+                meta = json.load(f)
+            meta["time_scale"] = time_scale
+            preprocessor = MultimodalPreprocessor.load(prep_file)
+            entry = {
+                "metadata": meta,
+                "preprocessor": preprocessor,
+            }
+            self._loaded_models_cache[cache_key] = entry
+        else:
+            meta = entry["metadata"]
+            preprocessor = entry["preprocessor"]
 
-        preprocessor = MultimodalPreprocessor.load(prep_file)
-        rf_model = MachineLearningBaselineModel.load(rf_file)
-        deep_model = DeepSequenceModel.load(deep_file)
+        # Load only the requested model artifact to avoid unnecessary multi-second deserialization
+        if model_type == "persistence":
+            raw_feat_cols = meta.get("raw_feature_names", preprocessor.feature_columns)
+            entry["persistence"] = PersistenceBaselineModel(
+                target_names=meta["target_names"], raw_feature_names=raw_feat_cols
+            )
+        elif model_type == "random_forest":
+            entry["random_forest"] = MachineLearningBaselineModel.load(rf_file)
+        elif model_type == "deep_gru":
+            entry["deep_gru"] = DeepSequenceModel.load(deep_file)
+        else:
+            raise ValueError(f"Unsupported model_type: '{model_type}'")
 
-        raw_feat_cols = meta.get("raw_feature_names", preprocessor.feature_columns)
-        persistence = PersistenceBaselineModel(
-            target_names=meta["target_names"], raw_feature_names=raw_feat_cols
-        )
-
-        entry = {
-            "metadata": meta,
-            "preprocessor": preprocessor,
-            "persistence": persistence,
-            "random_forest": rf_model,
-            "deep_gru": deep_model,
-        }
-        self._loaded_models_cache[cache_key] = entry
         return entry[model_type], preprocessor, meta
 
     def predict(
