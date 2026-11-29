@@ -430,24 +430,9 @@ class handler(BaseHTTPRequestHandler):
         parsed = urllib.parse.urlparse(self.path)
         clean_path = parsed.path.rstrip("/") or "/"
         qs = urllib.parse.parse_qs(parsed.query)
+        action = qs.get("action", [""])[0].strip().lower()
 
-        if clean_path in ("/api", "/api/health", "/api/status"):
-            self._send_json(
-                200,
-                {
-                    "status": "online",
-                    "service": "360° Video Multimodal Viewport Prediction System API",
-                    "architecture": "Dual-Stream GRU (72 Hz)",
-                    "persons": sorted(PERSON_DIRS.keys()),
-                    "videos": [
-                        {"id": k, "name": v} for k, v in sorted(VIDEO_NAMES_MAP.items())
-                    ],
-                    "repository": "https://github.com/Dharun5789/multimodel",
-                },
-            )
-            return
-
-        if clean_path == "/api/meta":
+        if action == "meta" or clean_path == "/api/meta":
             try:
                 person = qs.get("person", ["P01"])[0]
                 video = qs.get("video", ["V01"])[0]
@@ -474,7 +459,7 @@ class handler(BaseHTTPRequestHandler):
                 self._send_json(400, {"success": False, "error_message": str(exc)})
             return
 
-        if clean_path == "/api/predict":
+        if action == "predict" or clean_path == "/api/predict":
             try:
                 person = qs.get("person", ["P01"])[0]
                 video = qs.get("video", ["V01"])[0]
@@ -485,6 +470,22 @@ class handler(BaseHTTPRequestHandler):
                 self._send_json(200 if result.get("success") else 400, result)
             except Exception as exc:
                 self._send_json(400, {"success": False, "error_message": str(exc)})
+            return
+
+        if action in ("", "status", "health") and clean_path in ("/api", "/api/health", "/api/status"):
+            self._send_json(
+                200,
+                {
+                    "status": "online",
+                    "service": "360° Video Multimodal Viewport Prediction System API",
+                    "architecture": "Dual-Stream GRU (72 Hz)",
+                    "persons": sorted(PERSON_DIRS.keys()),
+                    "videos": [
+                        {"id": k, "name": v} for k, v in sorted(VIDEO_NAMES_MAP.items())
+                    ],
+                    "repository": "https://github.com/Dharun5789/multimodel",
+                },
+            )
             return
 
         if clean_path == "/dashboard":

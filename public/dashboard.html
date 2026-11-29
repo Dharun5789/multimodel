@@ -635,8 +635,9 @@ function cardHTML(label, val, sub, hi = false) {
 async function loadMeta() {
     const p = personSel.value, v = videoSel.value;
     try {
-        const resp = await fetch(`/api/meta?person=${encodeURIComponent(p)}&video=${encodeURIComponent(v)}`);
-        const data = await resp.json();
+        const resp = await fetch(`/api?action=meta&person=${encodeURIComponent(p)}&video=${encodeURIComponent(v)}`);
+        const text = await resp.text();
+        const data = JSON.parse(text);
         if (data.success) {
             cutoffInput.max = data.max_play;
             if (parseFloat(cutoffInput.value) > data.max_play) {
@@ -669,8 +670,14 @@ async function runPrediction() {
     `;
 
     try {
-        const resp = await fetch(`/api/predict?person=${encodeURIComponent(p)}&video=${encodeURIComponent(v)}&t=${t}&h=${h}&mode=${mode}`);
-        const res = await resp.json();
+        const resp = await fetch(`/api?action=predict&person=${encodeURIComponent(p)}&video=${encodeURIComponent(v)}&t=${t}&h=${h}&mode=${mode}`);
+        const text = await resp.text();
+        let res;
+        try {
+            res = JSON.parse(text);
+        } catch (parseErr) {
+            throw new Error(`HTTP ${resp.status}: ${text.slice(0, 140)}`);
+        }
         if (!res.success) {
             document.getElementById("errorBox").textContent = "❌ " + (res.error_message || "Prediction failed.");
             document.getElementById("errorBox").style.display = "block";
