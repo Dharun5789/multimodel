@@ -4,14 +4,20 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": "public",
+  "cleanUrls": true,
   "functions": {
     "api/**/*.py": {
+      "includeFiles": "api/gru_models.json.gz",
       "excludeFiles": "{DataCollectedVR,saved_models,models,src,app,tests,reports,.streamlit,.git}/**"
     }
   },
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/api/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/api",
       "destination": "/api/index.py"
     }
   ]
