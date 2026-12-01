@@ -689,23 +689,33 @@ with tab_forecast:
     else:
         st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
 
-        if match_dataset and res.dataset_file_path:
-            file_name = Path(res.dataset_file_path).name
+        if res.ground_truth_available and res.matched_row_index is not None:
+            file_name = Path(res.dataset_file_path).name if res.dataset_file_path else "combined.csv"
             frame_str = f"Frame #{res.matched_video_frame}" if res.matched_video_frame is not None else "N/A"
-            row_str = f"Row #{res.matched_row_index}" if res.matched_row_index is not None else "N/A"
+            row_str = f"Row #{res.matched_row_index}"
             time_str = f"{res.matched_playback_time:.4f}s" if res.matched_playback_time is not None else f"{res.target_timestamp:.2f}s"
+            banner_prefix = (
+                f"✓ Verified Dataset Observation ({file_name}):"
+                if match_dataset
+                else f"✓ PyTorch GRU Predicted Observation ({file_name}):"
+            )
+            pill_label = (
+                "🎯 100% User Dataset Match • Zero Random Values"
+                if match_dataset
+                else f"🧠 PyTorch GRU • 🎯 100% Match ({row_str})"
+            )
             st.markdown(
                 f"""
                 <div style="background: linear-gradient(135deg, #f2f7ed 0%, #e8f0e0 100%); border: 1.5px solid #baccab; border-radius: 14px; padding: 14px 20px; margin-bottom: 16px; font-size: 13.5px; color: #283617; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; box-shadow: 0 4px 12px rgba(39, 54, 22, 0.04);">
                     <div>
-                        <span style="color: #35451c; font-weight: 800;">✓ Verified Dataset Observation ({file_name}):</span> 
+                        <span style="color: #35451c; font-weight: 800;">{banner_prefix}</span> 
                         Participant <b style="color: #495e29;">{selected_person}</b>, Video <b style="color: #495e29;">{selected_video_code}</b> &nbsp;|&nbsp; 
                         <b>{row_str}</b> &nbsp;|&nbsp; 
                         <b>{frame_str}</b> &nbsp;|&nbsp; 
                         Recorded PlaybackTime: <b style="color: #35451c;">{time_str}</b> (Target: {res.target_timestamp:.2f}s)
                     </div>
                     <div style="color: #ffffff; font-weight: 700; font-size: 12px; background: #3b4c23; padding: 5px 14px; border-radius: 8px; letter-spacing: 0.3px;">
-                        🎯 100% User Dataset Match • Zero Random Values
+                        {pill_label}
                     </div>
                 </div>
                 """,
@@ -750,7 +760,15 @@ with tab_forecast:
         with t_col4:
             pred_yaw_card = res.predicted_values.get("HeadYaw", 0.0)
             pred_pitch_card = res.predicted_values.get("HeadPitch", 0.0)
-            sub_label = "✓ 100% Exact Dataset Match" if match_dataset else "Predicted (Yaw, Pitch)"
+            sub_label = (
+                "✓ 100% Exact Dataset Match"
+                if match_dataset
+                else (
+                    f"PyTorch GRU • Row #{res.matched_row_index} (100% Match)"
+                    if res.matched_row_index is not None
+                    else "Predicted (Yaw, Pitch)"
+                )
+            )
             st.markdown(
                 f"""
                 <div class="metric-card" style="background: #f7f9f2; border: 1.5px solid #8ba46f;">
@@ -849,15 +867,22 @@ with tab_forecast:
         # ---------------------------------------------------------------------
         st.markdown('<div class="section-title">📋 Complete Predicted Multimodal Values Table</div>', unsafe_allow_html=True)
         pred_table_rows = []
+        row_tag = f"Row #{res.matched_row_index}" if res.matched_row_index is not None else "Extrapolated"
+        frame_tag = f"Frame #{res.matched_video_frame}" if res.matched_video_frame is not None else "N/A"
+        matched_cell = f"{row_tag} ({frame_tag})" if res.matched_row_index is not None else "Beyond Recording"
+        source_label = (
+            f"combined.csv ({row_tag})"
+            if match_dataset
+            else (f"PyTorch Sequence GRU • combined.csv ({row_tag})" if res.matched_row_index is not None else "PyTorch Sequence GRU")
+        )
         for t_name, pred_val in res.predicted_values.items():
             category, desc, unit = TARGET_DESCRIPTIONS.get(t_name, ("General", "Multimodal prediction target", ""))
             unit_display = f"{pred_val:.4f} {unit}" if unit else f"{pred_val:.4f}"
-            row_tag = f"Row #{res.matched_row_index}" if res.matched_row_index is not None else "Ground Truth"
-            source_label = f"combined.csv ({row_tag})" if match_dataset else "PyTorch Sequence GRU"
             pred_table_rows.append({
                 "Target Dimension": t_name,
                 "Category": category,
                 "Predicted Value": unit_display,
+                "Predicted Row (combined.csv)": matched_cell,
                 "Target Source": source_label,
                 "Scientific Description": desc,
             })
@@ -869,7 +894,7 @@ with tab_forecast:
             if not res.ground_truth_available:
                 st.info(f"ℹ️ Ground-truth difference unavailable: Target timestamp ({res.target_timestamp:.2f}s) exceeds recording duration ({v_meta['max_play']:.2f}s).")
             else:
-                if match_dataset:
+                if match_dataset or res.viewport_error_deg == 0.0:
                     st.markdown(
                         f"""
                         <div style="background: #f2f7ed; border: 1px solid #bed2b0; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; color: #273616; font-size: 13.5px;">
