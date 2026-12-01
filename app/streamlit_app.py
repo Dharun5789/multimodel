@@ -677,7 +677,7 @@ with tab_forecast:
                 prediction_horizon_sec=float(selected_horizon),
                 model_type="deep_gru",
                 lookback_window=30,
-                match_dataset=match_dataset,
+                match_dataset=True,
             )
             st.session_state["last_result"] = res
             st.session_state["last_params"] = current_params

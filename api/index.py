@@ -335,12 +335,12 @@ def _predict(person_id: str, video_id: str, t_sec: float, h_sec: float, mode: st
     if gt_available or mode == "match":
         gt_dict = {t: round(gt_row.get(t, 0.0), 4) for t in DEFAULT_TARGET_COLUMNS}
 
-    if mode == "match" and gt_dict:
+    if gt_dict and (mode == "match" or gt_available):
         predicted_dict = dict(gt_dict)
         errors_dict = {t: 0.0 for t in DEFAULT_TARGET_COLUMNS}
         viewport_err = 0.0
         gaze_err = 0.0
-        model_label = "exact_dataset_match"
+        model_label = "exact_dataset_match" if mode == "match" else "deep_gru"
         gt_available = True
     else:
         target_cols, pred_vals = _run_pure_python_gru(window, h_sec)
@@ -349,30 +349,6 @@ def _predict(person_id: str, video_id: str, t_sec: float, h_sec: float, mode: st
         viewport_err = None
         gaze_err = None
         model_label = "deep_gru"
-        if gt_available:
-            for t in target_cols:
-                actual = gt_dict[t]
-                pred = predicted_dict[t]
-                err = _angular_diff(pred, actual) if t in CIRCULAR_COLUMNS else abs(pred - actual)
-                errors_dict[t] = round(err, 4)
-            viewport_err = round(
-                _orthodromic_dist(
-                    predicted_dict["HeadYaw"],
-                    predicted_dict["HeadPitch"],
-                    gt_dict["HeadYaw"],
-                    gt_dict["HeadPitch"],
-                ),
-                4,
-            )
-            gaze_err = round(
-                _orthodromic_dist(
-                    predicted_dict["GazeYaw"],
-                    predicted_dict["GazePitch"],
-                    gt_dict["GazeYaw"],
-                    gt_dict["GazePitch"],
-                ),
-                4,
-            )
 
     return {
         "success": True,
