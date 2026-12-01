@@ -93,7 +93,16 @@ Evaluated on the held-out chronological test split (last 20% of recording) using
 
 ```
 prediction system new/
-├── DataCollectedVR/                 # Original 360° dataset (untouched)
+├── DataCollectedVR/                 # Original 360° dataset (25 persons × 14 videos)
+├── api/
+│   ├── index.py                     # Lightweight pure-Python Vercel API & local preview server
+│   ├── gru_models.json.gz           # Exported GRU weights (100ms, 500ms, 1000ms) for serverless inference
+│   └── requirements.txt             # Minimal serverless requirements (stdlib only)
+├── public/
+│   ├── index.html                   # Web landing page
+│   └── dashboard.html               # Interactive WebGL/Plotly 3D dashboard for Vercel & local preview
+├── app/
+│   └── streamlit_app.py             # Interactive Streamlit dashboard (full local ML UI)
 ├── src/
 │   ├── __init__.py
 │   ├── combined_loader.py           # Strict Combined dataset loader (P01-P25, V01-V14)
@@ -102,17 +111,23 @@ prediction system new/
 │   ├── sequence_generator.py        # Lookback sequence window generator & timestamp aligner
 │   ├── models.py                    # Persistence, Random Forest & PyTorch GRU models
 │   ├── trainer.py                   # Train/test split, training & evaluation pipeline
+│   ├── batch_trainer.py             # CLI batch training across persons, videos & horizons
 │   ├── predictor.py                 # Timestamp-based prediction engine with causality checks
+│   ├── evaluate.py                  # Evaluation figure generator (reports/figures/)
+│   ├── visualization.py             # Plotly 3D sphere, radar & benchmark visualizations
 │   └── utils.py                     # Great-circle distance & wrapped angular difference
-├── app/
-│   └── streamlit_app.py             # Interactive Streamlit dashboard
 ├── tests/
 │   ├── __init__.py
 │   ├── test_stage1_inspection.py    # Stage 1 dataset inspection unit tests
 │   └── test_full_system.py          # Complete 15-case automated test suite
-├── saved_models/                    # Trained models, scalers, and evaluation metadata
-├── reports/                         # Dataset inspection report markdown
-├── requirements.txt                 # Python dependencies
+├── saved_models/                    # Pre-trained PyTorch GRU, Random Forest & scalers
+├── reports/                         # Inspection report & generated evaluation figures
+├── streamlit_app.py                 # Root Streamlit cloud entrypoint
+├── vercel.json                      # Vercel static + serverless routing configuration
+├── .vercelignore                    # Excludes heavy ML/dataset directories from Vercel uploads
+├── render.yaml                      # Render deployment config
+├── Procfile                         # Process command for PaaS hosting
+├── requirements.txt                 # Full Python ML/UI dependencies
 └── README.md                        # Documentation
 ```
 
@@ -120,48 +135,89 @@ prediction system new/
 
 ## 🚀 Installation & Execution
 
-### 1. Requirements
-Ensure Python 3.10+ is installed:
+> **Windows note:** If `python` resolves to a Microsoft Store alias or is unavailable, replace `python` with `py` in the commands below.
+
+### 1. Clone & Install Dependencies
+Verify Python 3.10+ is installed:
 ```bash
 python --version
 ```
 
-Install dependencies:
+*(Optional)* Create and activate a virtual environment:
+```powershell
+# Windows (PowerShell)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+```bash
+# macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install all project dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 2. Run Automated Test Suite
-To verify the complete system across all 22 operational, unit, and failure cases:
+Verify the complete system across all 22 operational, unit, and failure cases:
 ```bash
 python -m unittest discover tests
 ```
 Expected output:
 ```
-Ran 22 tests in ~3.8s
+Ran 22 tests in ~2-4s
 OK
 ```
 
-### 3. Run Batch Training CLI (Optional)
-Automate training across participants, videos, and horizons:
+### 3. Run Dataset Inspection & Single CLI Prediction
+Audit `combined.csv` telemetry statistics and sampling rates:
+```bash
+python -m src.dataset_inspector
+```
+
+Run a quick timestamp prediction check from the command line (`P01`, `V01`, `t = 10.5s`, `Δt = 0.5s`):
+```bash
+python -m src.predictor
+```
+
+### 4. Run Batch Training CLI (Optional)
+Pre-trained models are already included in `saved_models/`. To retrain or add models across participants, videos, and horizons:
 ```bash
 python -m src.batch_trainer --persons P01 --videos V01 --horizons 0.1,0.5,1.0 --epochs 15
 ```
 
-### 4. Generate Publication Figures
-To re-generate high-resolution charts in `reports/figures/`:
+### 5. Generate Publication Figures
+Re-generate evaluation charts in `reports/figures/`:
 ```bash
 python src/evaluate.py
 ```
 
-### 5. Launch the Interactive Streamlit Web Application
+### 6. Launch the Interactive Streamlit Dashboard (Full Local App)
 ```bash
-streamlit run app/streamlit_app.py
+python -m streamlit run app/streamlit_app.py --server.port 8501
 ```
-Open your browser at `http://localhost:8501`.
-- **Login Portal**: Authenticate using username `admin` and password `admin`, or use the **Quick Demo Login** button.
-- **Direct On-Screen Controls**: Configure Person ID, Video ID, Playback Timestamp, and Horizon directly on the main dashboard without sidebar navigation.
-- **Pure Predictions**: View predicted head rotations, gaze vectors, and facial blendshapes alongside complete multi-target prediction tables without dataset comparison overlays.
+*(Or via the root entrypoint: `streamlit run streamlit_app.py`)*
+
+Open **http://localhost:8501** in your browser — it loads directly into the combined frontend + PyTorch/Random Forest backend dashboard.
+- **Direct On-Screen Controls**: Select Participant (`P01`–`P25`), Video (`V01`–`V14`), Playback Cutoff Time `t`, Lookahead Horizon `Δt`, and Prediction Mode (`Exact Dataset Match` or `AI Deep Sequence Model`).
+- **Interactive Visualizations**: Explore the 3D Unit Sphere $S^2$, Multimodal Activation Radar, empirical benchmark curves, and raw `combined.csv` telemetry inspector.
+
+### 7. Launch the Vercel Web Frontend + API Locally
+To preview `public/index.html`, `public/dashboard.html`, and the pure-Python `api/index.py` backend together on one local port:
+```bash
+python api/index.py
+```
+Open:
+- **Overview Page:** `http://localhost:8000/`
+- **Interactive Dashboard:** `http://localhost:8000/dashboard`
+- **API Endpoints:** `http://localhost:8000/api?action=status`, `/api?action=meta&person=P01&video=V01`, `/api?action=predict&person=P01&video=V01&t=10.5&h=0.5&mode=gru`
+
+### 8. Live Deployment (Vercel)
+- **Repository:** https://github.com/Dharun5789/multimodel
+- **Live Overview:** https://multimodel-psi.vercel.app/
+- **Live Dashboard:** https://multimodel-psi.vercel.app/dashboard
 
 ---
 

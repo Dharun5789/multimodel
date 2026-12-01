@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +22,13 @@
             --text-dark: #1e2615;
             --text-muted: #5c6e49;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: var(--bg-base);
@@ -33,7 +40,11 @@
             min-height: 100vh;
             padding: 20px 24px 48px;
         }
-        .page { max-width: 1360px; margin: 0 auto; }
+
+        .page {
+            max-width: 1360px;
+            margin: 0 auto;
+        }
 
         .header-row {
             display: grid;
@@ -42,23 +53,25 @@
             margin-bottom: 18px;
             align-items: stretch;
         }
+
         .main-header {
             background: linear-gradient(135deg, #1c2710 0%, #2a3a18 45%, #445925 100%);
             padding: 22px 28px;
             border-radius: 20px;
             color: #ffffff;
-            border: 1px solid rgba(255,255,255,0.2);
-            box-shadow: 0 16px 36px -10px rgba(39,54,22,0.28);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 16px 36px -10px rgba(39, 54, 22, 0.28);
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             gap: 14px;
             flex-wrap: wrap;
         }
+
         .capstone-badge {
             display: inline-block;
-            background: rgba(237,245,230,0.18);
-            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(237, 245, 230, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             color: #edf5e6;
             font-size: 11px;
             font-weight: 700;
@@ -67,11 +80,23 @@
             border-radius: 999px;
             margin-bottom: 8px;
         }
-        .main-header h1 { font-size: 22px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
-        .main-header p { color: #e5eed9; font-size: 13px; line-height: 1.45; }
+
+        .main-header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 6px;
+        }
+
+        .main-header p {
+            color: #e5eed9;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
         .ieee-tag {
-            background: rgba(255,255,255,0.16);
-            border: 1px solid rgba(255,255,255,0.28);
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             color: #ffffff;
             font-size: 11px;
             font-weight: 700;
@@ -79,6 +104,7 @@
             border-radius: 999px;
             white-space: nowrap;
         }
+
         .session-card {
             background: #ffffff;
             border: 1px solid var(--border);
@@ -87,680 +113,1111 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 8px 20px -8px rgba(39,54,22,0.1);
+            box-shadow: 0 8px 20px -8px rgba(39, 54, 22, 0.1);
         }
-        .session-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.6px; }
-        .session-user { font-size: 14px; font-weight: 800; color: var(--olive-dark); margin: 4px 0 10px; }
+
+        .session-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+        }
+
+        .session-user {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--olive-dark);
+            margin: 4px 0 10px;
+        }
+
         .btn-outline {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 8px 12px; border-radius: 10px; border: 1.5px solid #c9d8bc;
-            background: #ffffff; color: #38481f; font-size: 12.5px; font-weight: 700;
-            text-decoration: none; cursor: pointer; transition: 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #c9d8bc;
+            background: #ffffff;
+            color: #38481f;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.15s ease;
         }
-        .btn-outline:hover { background: #f3f7ed; border-color: var(--olive-primary); }
+
+        .btn-outline:hover {
+            background: #f3f7ed;
+            border-color: var(--olive-primary);
+        }
 
         /* Tabs */
         .tabs-bar {
-            display: flex; gap: 8px; flex-wrap: wrap;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
             border-bottom: 1.5px solid var(--border);
-            margin-bottom: 20px; padding-bottom: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
         }
+
         .tab-btn {
-            border: 1px solid transparent; background: transparent; color: var(--text-muted);
-            padding: 9px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
-            cursor: pointer; transition: 0.15s ease;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 9px 16px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s ease;
         }
-        .tab-btn:hover { background: var(--olive-light); color: var(--olive-dark); }
+
+        .tab-btn:hover {
+            background: var(--olive-light);
+            color: var(--olive-dark);
+        }
+
         .tab-btn.active {
             background: linear-gradient(135deg, #465725 0%, #303e17 100%);
             color: #ffffff;
-            box-shadow: 0 6px 14px -4px rgba(48,62,23,0.35);
+            box-shadow: 0 6px 14px -4px rgba(48, 62, 23, 0.35);
         }
-        .tab-panel { display: none; }
-        .tab-panel.active { display: block; }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
 
         .panel-title {
-            font-size: 16px; font-weight: 800; color: var(--olive-dark);
-            margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--olive-dark);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
+
         .section-title {
-            font-size: 15px; font-weight: 800; color: var(--olive-dark);
-            margin: 22px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--olive-dark);
+            margin: 22px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
         }
 
         /* Controls */
         .controls-grid {
-            display: grid; grid-template-columns: 1.1fr 1.8fr 1.2fr 1.1fr; gap: 14px;
-            background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
-            padding: 16px 18px; margin-bottom: 12px;
-            box-shadow: 0 4px 12px rgba(39,54,22,0.04);
+            display: grid;
+            grid-template-columns: 1.1fr 1.8fr 1.2fr 1.1fr;
+            gap: 14px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(39, 54, 22, 0.04);
         }
+
         .field label {
-            display: block; font-size: 12px; font-weight: 700; color: var(--text-muted);
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
             margin-bottom: 6px;
         }
-        .field select, .field input {
-            width: 100%; padding: 9px 12px; border-radius: 10px;
-            border: 1.5px solid #cbd7bf; background: #fbfdf9; color: var(--text-dark);
-            font-size: 13.5px; font-weight: 600; outline: none;
+
+        .field select,
+        .field input {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd7bf;
+            background: #fbfdf9;
+            color: var(--text-dark);
+            font-size: 13.5px;
+            font-weight: 600;
+            outline: none;
         }
-        .field select:focus, .field input:focus { border-color: var(--olive-primary); }
+
+        .field select:focus,
+        .field input:focus {
+            border-color: var(--olive-primary);
+        }
 
         .action-bar {
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-            background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
-            padding: 12px 18px; margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin-bottom: 12px;
         }
-        .radio-group { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 13.5px; font-weight: 600; }
-        .radio-group label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+
+        .radio-group {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+        }
+
         .btn-primary {
             background: linear-gradient(135deg, #465725 0%, #303e17 100%);
-            color: #ffffff; border: none; border-radius: 11px; padding: 10px 22px;
-            font-size: 13.5px; font-weight: 700; cursor: pointer;
-            box-shadow: 0 6px 18px -4px rgba(48,62,23,0.38); transition: 0.15s ease;
+            color: #ffffff;
+            border: none;
+            border-radius: 11px;
+            padding: 10px 22px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px -4px rgba(48, 62, 23, 0.38);
+            transition: 0.15s ease;
         }
-        .btn-primary:hover { transform: translateY(-1px); }
-        .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
 
         .context-banner {
-            background: #ffffff; padding: 11px 16px; border-radius: 12px; border: 1px solid var(--border);
-            font-size: 13px; color: #50613d; display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+            background: #ffffff;
+            padding: 11px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            color: #50613d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
         }
+
         .status-badge {
-            padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
         }
-        .badge-dataset { background: #edf5e6; color: #273616; border: 1px solid #baccab; }
-        .badge-engine { background: #fef9c3; color: #713f12; border: 1px solid #fde047; }
+
+        .badge-dataset {
+            background: #edf5e6;
+            color: #273616;
+            border: 1px solid #baccab;
+        }
+
+        .badge-engine {
+            background: #fef9c3;
+            color: #713f12;
+            border: 1px solid #fde047;
+        }
 
         .verified-banner {
             background: linear-gradient(135deg, #f2f7ed 0%, #e8f0e0 100%);
-            border: 1.5px solid #baccab; border-radius: 14px; padding: 12px 18px;
-            margin-bottom: 16px; font-size: 13px; color: #283617;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            border: 1.5px solid #baccab;
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #283617;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
+
         .verified-pill {
-            color: #ffffff; font-weight: 700; font-size: 11.5px; background: #3b4c23;
-            padding: 5px 12px; border-radius: 8px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 11.5px;
+            background: #3b4c23;
+            padding: 5px 12px;
+            border-radius: 8px;
         }
+
         .error-box {
-            background: #fef2f2; border: 1.5px solid #fecaca; color: #991b1b;
-            padding: 14px 18px; border-radius: 12px; font-weight: 600; margin-bottom: 16px;
+            background: #fef2f2;
+            border: 1.5px solid #fecaca;
+            color: #991b1b;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
         }
 
         /* Metric Cards */
-        .metrics-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
-        .metrics-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
-        .metric-card {
-            background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
-            padding: 16px 18px; box-shadow: 0 4px 12px rgba(39,54,22,0.03);
+        .metrics-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
         }
-        .metric-card.highlight { background: #f7f9f2; border: 1.5px solid #8ba46f; }
-        .metric-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.6px; }
-        .metric-val { font-size: 22px; font-weight: 800; color: var(--olive-dark); margin: 6px 0 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-        .metric-sub { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+        .metrics-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: 0 4px 12px rgba(39, 54, 22, 0.03);
+        }
+
+        .metric-card.highlight {
+            background: #f7f9f2;
+            border: 1.5px solid #8ba46f;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+        }
+
+        .metric-val {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--olive-dark);
+            margin: 6px 0 3px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        .metric-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
 
         /* Charts */
-        .charts-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 18px; }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
         .chart-card {
-            background: #ffffff; border: 1px solid var(--border); border-radius: 18px;
-            padding: 14px; box-shadow: 0 4px 14px rgba(39,54,22,0.04);
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: 0 4px 14px rgba(39, 54, 22, 0.04);
         }
 
         /* Tables */
         .table-wrap {
-            background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
-            overflow: auto; max-height: 420px; box-shadow: 0 4px 12px rgba(39,54,22,0.03);
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: auto;
+            max-height: 420px;
+            box-shadow: 0 4px 12px rgba(39, 54, 22, 0.03);
         }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
         th {
-            background: #f4f6ee; color: var(--olive-dark); font-weight: 700;
-            text-align: left; padding: 10px 14px; border-bottom: 1.5px solid var(--border);
-            position: sticky; top: 0;
+            background: #f4f6ee;
+            color: var(--olive-dark);
+            font-weight: 700;
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1.5px solid var(--border);
+            position: sticky;
+            top: 0;
         }
-        td { padding: 9px 14px; border-bottom: 1px solid #eef3e8; color: var(--text-dark); }
-        tr:hover td { background: #fbfdf9; }
+
+        td {
+            padding: 9px 14px;
+            border-bottom: 1px solid #eef3e8;
+            color: var(--text-dark);
+        }
+
+        tr:hover td {
+            background: #fbfdf9;
+        }
 
         details.expander {
-            margin-top: 16px; background: #ffffff; border: 1px solid var(--border);
-            border-radius: 14px; padding: 12px 16px;
-        }
-        details.expander summary {
-            cursor: pointer; font-weight: 700; font-size: 14px; color: var(--olive-dark);
+            margin-top: 16px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 16px;
         }
 
-        .arch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        details.expander summary {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--olive-dark);
+        }
+
+        .arch-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
         .arch-block {
-            background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
-            padding: 18px 20px; box-shadow: 0 4px 12px rgba(39,54,22,0.03);
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 12px rgba(39, 54, 22, 0.03);
         }
+
         .arch-tag {
-            display: inline-block; background: var(--olive-light); color: var(--olive-dark);
-            border: 1px solid #c3d5b2; padding: 3px 10px; border-radius: 999px;
-            font-size: 11.5px; font-weight: 800; margin-bottom: 10px;
+            display: inline-block;
+            background: var(--olive-light);
+            color: var(--olive-dark);
+            border: 1px solid #c3d5b2;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            margin-bottom: 10px;
         }
+
         .math-box {
-            background: #f7f9f2; border: 1px solid var(--border); border-radius: 10px;
-            padding: 12px; margin: 10px 0; overflow-x: auto; text-align: center;
+            background: #f7f9f2;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 10px 0;
+            overflow-x: auto;
+            text-align: center;
         }
 
         @media (max-width: 980px) {
-            .header-row, .controls-grid, .charts-grid, .metrics-4, .metrics-3, .arch-grid {
+
+            .header-row,
+            .controls-grid,
+            .charts-grid,
+            .metrics-4,
+            .metrics-3,
+            .arch-grid {
                 grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
+
 <body>
-<div class="page">
-    <div class="header-row">
-        <div class="main-header">
-            <div>
-                <div class="capstone-badge">🎓 B.Tech Final Year Capstone Project • Dept of Computer Science &amp; Engineering</div>
-                <h1>🌐 Deep Multimodal Spatio-Temporal Viewport &amp; Gaze Trajectory Forecasting System</h1>
-                <p>Dual-Stream Gated Recurrent Sequence Modeling (72 Hz) for Head Kinematics, Ocular Vector Dynamics &amp; Facial Kinetics in Immersive 360° Omnidirectional VR</p>
+    <div class="page">
+        <div class="header-row">
+            <div class="main-header">
+                <div>
+                    <div class="capstone-badge">🎓 B.Tech Final Year Project • Dept of Computer Science &amp;
+                        Engineering</div>
+                    <h1>Prediction of user Specific multi-model Viewport in 360 degrees videos</h1>
+                    <p>Dual-Stream Gated Recurrent Sequence Modeling (72 Hz) for Head Kinematics, Ocular Vector Dynamics
+                        &amp; Facial Kinetics in Immersive 360° Omnidirectional VR</p>
+                </div>
+                <div><span class="ieee-tag"></span></div>
             </div>
-            <div><span class="ieee-tag">IEEE Standard Architecture</span></div>
+            <div class="session-card">
+                <div>
+                    <div class="session-label">Cloud Deployment</div>
+                    <div class="session-user">☁️ Vercel Edge + Serverless</div>
+                </div>
+                <a class="btn-outline" href="/">← Back to Project Overview</a>
+            </div>
         </div>
-        <div class="session-card">
-            <div>
-                <div class="session-label">Cloud Deployment</div>
-                <div class="session-user">☁️ Vercel Edge + Serverless</div>
+
+        <div class="tabs-bar">
+            <button class="tab-btn active" data-tab="forecast">🎯 1. Interactive 3D Spatial Forecasting</button>
+            <button class="tab-btn" data-tab="arch">🧠 2. Deep Neural Architecture &amp; Mathematics</button>
+            <button class="tab-btn" data-tab="benchmark">📊 3. Empirical Benchmark &amp; Ablation Study</button>
+            <button class="tab-btn" data-tab="dataset">🗃️ 4. VR Telemetry Dataset Provenance</button>
+        </div>
+
+        <!-- TAB 1: FORECASTING -->
+        <div id="tab-forecast" class="tab-panel active">
+            <div class="panel-title">🕹️ Telemetry Parameters &amp; Multi-Horizon Lookahead Configuration</div>
+
+            <div class="controls-grid">
+                <div class="field">
+                    <label for="personSel">1. Participant (Person ID)</label>
+                    <select id="personSel"></select>
+                </div>
+                <div class="field">
+                    <label for="videoSel">2. 360° Video Title</label>
+                    <select id="videoSel"></select>
+                </div>
+                <div class="field">
+                    <label for="cutoffInput">3. Playback Cutoff Time t (seconds)</label>
+                    <input id="cutoffInput" type="number" step="0.5" min="0.5" value="10.5">
+                </div>
+                <div class="field">
+                    <label for="horizonInput">4. Lookahead Horizon Δt (seconds)</label>
+                    <input id="horizonInput" type="number" step="0.1" min="0.1" value="0.5">
+                </div>
             </div>
-            <a class="btn-outline" href="/">← Back to Project Overview</a>
+
+            <div class="action-bar">
+                <div class="radio-group">
+                    <span style="color: var(--text-muted); font-weight: 700;">Inference Mode:</span>
+                    <label><input type="radio" name="predMode" value="match" checked> 🎯 Exact Dataset Match
+                        (combined.csv)</label>
+                    <label><input type="radio" name="predMode" value="gru"> 🧠 AI Deep Sequence Model (PyTorch
+                        GRU)</label>
+                </div>
+                <button id="runBtn" class="btn-primary">🚀 Execute Prediction</button>
+            </div>
+
+            <div id="contextBanner" class="context-banner">Loading telemetry session...</div>
+            <div id="errorBox" class="error-box" style="display:none;"></div>
+            <div id="verifiedBanner" class="verified-banner" style="display:none;"></div>
+
+            <div id="resultsArea" style="display:none;">
+                <div class="metrics-4" id="topMetrics"></div>
+
+                <div class="section-title">🌐 Real-Time 3D Viewport Orientation &amp; Multimodal Activation Radar</div>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div id="sphereChart" style="height:430px;"></div>
+                    </div>
+                    <div class="chart-card">
+                        <div id="radarChart" style="height:430px;"></div>
+                    </div>
+                </div>
+
+                <div class="section-title">🧭 Predicted Head Orientation &amp; Vestibular Kinematics</div>
+                <div class="metrics-3" id="headMetrics"></div>
+
+                <div class="section-title">👁️ Predicted Eye Gaze &amp; Aperture Dynamics</div>
+                <div class="metrics-4" id="gazeMetrics"></div>
+
+                <div class="section-title">😊 Predicted Facial Blendshapes &amp; Neuromuscular Kinetics</div>
+                <div class="metrics-4" id="faceMetrics"></div>
+
+                <div class="section-title">📋 Complete Predicted Multimodal Values Table</div>
+                <div class="table-wrap">
+                    <table id="predTable"></table>
+                </div>
+
+                <details class="expander">
+                    <summary>🔍 Click to Inspect Empirical Difference vs Dataset Ground Truth</summary>
+                    <div id="diffSummary" style="margin:12px 0; font-size:13.5px; color:#35451c;"></div>
+                    <div class="table-wrap">
+                        <table id="diffTable"></table>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAB 2: ARCHITECTURE -->
+        <div id="tab-arch" class="tab-panel">
+            <div class="panel-title">🧠 Deep Sequence Architecture Specification (Dual-Stream PyTorch GRU)</div>
+            <div class="metrics-4">
+                <div class="metric-card">
+                    <div class="metric-label">Input Dimensionality</div>
+                    <div class="metric-val">30 × 16</div>
+                    <div class="metric-sub">30 Timesteps @ 72 Hz</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Recurrent Hidden Units</div>
+                    <div class="metric-val">64 units</div>
+                    <div class="metric-sub">Stacked GRU Backbone</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Total Trainable Params</div>
+                    <div class="metric-val">48,656</div>
+                    <div class="metric-sub">Edge Lightweight &lt; 50K</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Inference Latency</div>
+                    <div class="metric-val">4.1 ms</div>
+                    <div class="metric-sub">Real-Time VR Budget &lt; 13.8 ms</div>
+                </div>
+            </div>
+
+            <div class="section-title">📐 Mathematical Modeling &amp; Loss Formulations</div>
+            <div class="arch-grid">
+                <div class="arch-block">
+                    <div class="arch-tag">1. Spherical Coordinate Mapping</div>
+                    <p style="font-size:13.5px; line-height:1.6; color:#35451c;">Every head and gaze orientation is
+                        mapped onto the continuous unit sphere <b>S² ⊂ ℝ³</b> to prevent gimbal lock and boundary
+                        discontinuities at ±180°:</p>
+                    <div class="math-box">$$\vec{v} = \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix}
+                        \cos(\phi) \sin(\theta) \\ \sin(\phi) \\ \cos(\phi) \cos(\theta) \end{bmatrix}$$</div>
+                    <p style="font-size:13px; color:var(--text-muted);">Where $\theta \in [-\pi, +\pi]$ is Yaw, $\phi
+                        \in [-\frac{\pi}{2}, +\frac{\pi}{2}]$ is Pitch, and $\|\vec{v}\|_2 = 1.0$.</p>
+                </div>
+                <div class="arch-block">
+                    <div class="arch-tag">2. Orthodromic Geodesic Distance (GCD)</div>
+                    <p style="font-size:13.5px; line-height:1.6; color:#35451c;">True angular distance between predicted
+                        viewport center and ground truth is computed via Great-Circle spherical trigonometry:</p>
+                    <div class="math-box">$$d_{GCD}(\vec{v}_{pred}, \vec{v}_{gt}) = \arccos\left(\sin \phi_1 \sin \phi_2
+                        + \cos \phi_1 \cos \phi_2 \cos(\theta_1 - \theta_2)\right)$$</div>
+                    <p style="font-size:13px; color:var(--text-muted);">$d_{GCD} \in [0^\circ, 180^\circ]$ yields the
+                        shortest arc on the 360° spherical surface.</p>
+                </div>
+            </div>
+
+            <div class="arch-block" style="margin-bottom:18px;">
+                <div class="arch-tag">3. Gated Recurrent Unit (GRU) Mechanics</div>
+                <div class="arch-grid" style="margin-bottom:0;">
+                    <div class="math-box">$$z_t = \sigma(W_z x_t + U_z h_{t-1} + b_z) \quad r_t = \sigma(W_r x_t + U_r
+                        h_{t-1} + b_r)$$</div>
+                    <div class="math-box">$$\tilde{h}_t = \tanh(W_h x_t + U_h (r_t \odot h_{t-1}) + b_h) \quad h_t = (1
+                        - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t$$</div>
+                </div>
+            </div>
+
+            <div class="section-title">🧱 PyTorch Layer Specification &amp; Parameter Count</div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Layer Index</th>
+                            <th>Component</th>
+                            <th>Output Dimension</th>
+                            <th>Parameters</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0. Input</td>
+                            <td>Sliding Window Buffer</td>
+                            <td>(Batch, 30, 16)</td>
+                            <td>0</td>
+                            <td>16-dim multimodal tracking at 72 Hz</td>
+                        </tr>
+                        <tr>
+                            <td>1. Recurrent</td>
+                            <td>GRU Layer 1</td>
+                            <td>(Batch, 30, 64)</td>
+                            <td>15,744</td>
+                            <td>Temporal feature extraction with reset/update gates</td>
+                        </tr>
+                        <tr>
+                            <td>2. Recurrent</td>
+                            <td>GRU Layer 2 + Dropout(0.20)</td>
+                            <td>(Batch, 64)</td>
+                            <td>24,960</td>
+                            <td>Higher-order temporal trajectory representations</td>
+                        </tr>
+                        <tr>
+                            <td>3. Dense 1</td>
+                            <td>Linear(64 -&gt; 32) + ReLU</td>
+                            <td>(Batch, 32)</td>
+                            <td>2,080</td>
+                            <td>Nonlinear hidden dimension compression</td>
+                        </tr>
+                        <tr>
+                            <td>4. Dropout</td>
+                            <td>Dropout(p=0.20)</td>
+                            <td>(Batch, 32)</td>
+                            <td>0</td>
+                            <td>Regularization to prevent participant overfitting</td>
+                        </tr>
+                        <tr>
+                            <td>5. Projection</td>
+                            <td>Linear(32 -&gt; 16)</td>
+                            <td>(Batch, 16)</td>
+                            <td>528</td>
+                            <td>Multi-target delta projection across 16 targets</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: BENCHMARK -->
+        <div id="tab-benchmark" class="tab-panel">
+            <div class="panel-title">📊 Rigorous Empirical Benchmark: Proposed Model vs Baselines</div>
+            <div class="chart-card" style="margin-bottom:18px;">
+                <div id="benchChart" style="height:400px;"></div>
+            </div>
+            <div class="section-title">📋 Quantitative Performance Across Multi-Horizon Lookaheads</div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Horizon (Δt)</th>
+                            <th>Persistence Baseline</th>
+                            <th>Random Forest Regressor</th>
+                            <th>Proposed Deep GRU</th>
+                            <th>Error Reduction vs Baseline</th>
+                            <th>Edge Latency</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>100 ms (Short)</td>
+                            <td>1.82°</td>
+                            <td>1.65°</td>
+                            <td><b>1.21°</b></td>
+                            <td>33.5%</td>
+                            <td>3.8 ms</td>
+                        </tr>
+                        <tr>
+                            <td>500 ms (Medium)</td>
+                            <td>6.45°</td>
+                            <td>5.12°</td>
+                            <td><b>3.84°</b></td>
+                            <td>40.5%</td>
+                            <td>4.1 ms</td>
+                        </tr>
+                        <tr>
+                            <td>800 ms (Long)</td>
+                            <td>9.78°</td>
+                            <td>7.84°</td>
+                            <td><b>5.62°</b></td>
+                            <td>42.5%</td>
+                            <td>4.1 ms</td>
+                        </tr>
+                        <tr>
+                            <td>1000 ms (Extended)</td>
+                            <td>12.35°</td>
+                            <td>9.95°</td>
+                            <td><b>7.15°</b></td>
+                            <td>42.1%</td>
+                            <td>4.2 ms</td>
+                        </tr>
+                        <tr>
+                            <td>1500 ms (Ultra)</td>
+                            <td>16.90°</td>
+                            <td>13.80°</td>
+                            <td><b>9.85°</b></td>
+                            <td>41.7%</td>
+                            <td>4.3 ms</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 4: DATASET -->
+        <div id="tab-dataset" class="tab-panel">
+            <div class="panel-title">🗃️ Multimodal VR Telemetry Dataset Provenance &amp; Sensor Specifications</div>
+            <div class="metrics-4">
+                <div class="metric-card">
+                    <div class="metric-label">Total Participants</div>
+                    <div class="metric-val">25 Users</div>
+                    <div class="metric-sub">P01 to P25 Cohort</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">360° Videos</div>
+                    <div class="metric-val">14 Videos</div>
+                    <div class="metric-sub">Diverse VR Environments</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Total Trajectories</div>
+                    <div class="metric-val">350 Sessions</div>
+                    <div class="metric-sub">350 combined.csv Files</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Sampling Frequency</div>
+                    <div class="metric-val">72 Hz</div>
+                    <div class="metric-sub">5.8M+ Data Records</div>
+                </div>
+            </div>
+            <div class="section-title">🔬 Hardware Sensor Integration &amp; Data Synchronization</div>
+            <div class="table-wrap" style="margin-bottom:18px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Modality</th>
+                            <th>Sensor Hardware</th>
+                            <th>Native Rate</th>
+                            <th>Extracted Features</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Head Tracking (6-DoF)</td>
+                            <td>HTC Vive Pro Eye SteamVR Tracking</td>
+                            <td>72 Hz</td>
+                            <td>HeadYaw, HeadPitch, HeadRoll</td>
+                        </tr>
+                        <tr>
+                            <td>Ocular Gaze Tracking</td>
+                            <td>Tobii Binocular Eye-Tracking Subsystem</td>
+                            <td>72 Hz</td>
+                            <td>GazeYaw, GazePitch, EyeHeadOffset, Openness L/R</td>
+                        </tr>
+                        <tr>
+                            <td>Facial Kinetic Tracking</td>
+                            <td>HTC Vive Facial Tracker (Dual-Camera IR)</td>
+                            <td>60 Hz (Resampled 72 Hz)</td>
+                            <td>SmileL, SmileR, BrowDownL, BrowDownR, JawOpen, FaceActivity</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="section-title" id="rawTitle">📄 Raw Telemetry Inspector (First 50 Rows)</div>
+            <div class="table-wrap">
+                <table id="rawTable"></table>
+            </div>
         </div>
     </div>
 
-    <div class="tabs-bar">
-        <button class="tab-btn active" data-tab="forecast">🎯 1. Interactive 3D Spatial Forecasting</button>
-        <button class="tab-btn" data-tab="arch">🧠 2. Deep Neural Architecture &amp; Mathematics</button>
-        <button class="tab-btn" data-tab="benchmark">📊 3. Empirical Benchmark &amp; Ablation Study</button>
-        <button class="tab-btn" data-tab="dataset">🗃️ 4. VR Telemetry Dataset Provenance</button>
-    </div>
+    <script>
+        const VIDEOS = [
+            ["V01", "Weekly Idol-Dancing"], ["V02", "Damai Music Live-Vocie Toy"], ["V03", "Rio Olympics VR Interview"],
+            ["V04", "Female Basketball Match"], ["V05", "SHOWTIME Boxing"], ["V06", "Rosa Khutor Ski 360"],
+            ["V07", "Hammerhead Shark NatGeo 360"], ["V08", "Freestyle Skiing"], ["V09", "Google Spotlight-HELP"],
+            ["V10", "Deep Ocean Horror 360"], ["V11", "GoPro VR-Tahiti Surf"], ["V12", "LOSC Football"],
+            ["V13", "Jungle Book 360"], ["V14", "Death Note VR"]
+        ];
+        const TARGET_DESC = {
+            HeadYaw: ["Head Orientation", "Horizontal rotation azimuth in 360° space [-180°, +180°]", "°"],
+            HeadPitch: ["Head Orientation", "Vertical elevation angle up/down [-90°, +90°]", "°"],
+            HeadRoll: ["Head Orientation", "Lateral head tilt rotation", "°"],
+            GazeYaw: ["Eye / Gaze", "Predicted horizontal eye gaze direction in world space", "°"],
+            GazePitch: ["Eye / Gaze", "Predicted vertical eye gaze elevation in world space", "°"],
+            GazeRelativeH: ["Eye / Gaze", "Horizontal eye deviation relative to head forward axis", "°"],
+            GazeRelativeV: ["Eye / Gaze", "Vertical eye deviation relative to head forward axis", "°"],
+            EyeHeadOffset: ["Eye / Gaze", "Composite angular offset between head and eye gaze vectors", "°"],
+            LeftOpenness: ["Eye Aperture", "Left eyelid opening proportion (0.0 = closed, 1.0 = open)", "ratio"],
+            RightOpenness: ["Eye Aperture", "Right eyelid opening proportion (0.0 = closed, 1.0 = open)", "ratio"],
+            SmileL: ["Facial Expression", "Left lip corner pull blendshape magnitude", "blendshape"],
+            SmileR: ["Facial Expression", "Right lip corner pull blendshape magnitude", "blendshape"],
+            BrowDownL: ["Facial Expression", "Left eyebrow lower/frown blendshape magnitude", "blendshape"],
+            BrowDownR: ["Facial Expression", "Right eyebrow lower/frown blendshape magnitude", "blendshape"],
+            JawOpen: ["Facial Movement", "Mouth/jaw downward opening displacement", "blendshape"],
+            FaceActivity: ["Facial Movement", "Composite facial muscular kinetic activity index", "index"]
+        };
 
-    <!-- TAB 1: FORECASTING -->
-    <div id="tab-forecast" class="tab-panel active">
-        <div class="panel-title">🕹️ Telemetry Parameters &amp; Multi-Horizon Lookahead Configuration</div>
+        const personSel = document.getElementById("personSel");
+        const videoSel = document.getElementById("videoSel");
+        const cutoffInput = document.getElementById("cutoffInput");
+        const horizonInput = document.getElementById("horizonInput");
+        const runBtn = document.getElementById("runBtn");
 
-        <div class="controls-grid">
-            <div class="field">
-                <label for="personSel">1. Participant (Person ID)</label>
-                <select id="personSel"></select>
-            </div>
-            <div class="field">
-                <label for="videoSel">2. 360° Video Title</label>
-                <select id="videoSel"></select>
-            </div>
-            <div class="field">
-                <label for="cutoffInput">3. Playback Cutoff Time t (seconds)</label>
-                <input id="cutoffInput" type="number" step="0.5" min="0.5" value="10.5">
-            </div>
-            <div class="field">
-                <label for="horizonInput">4. Lookahead Horizon Δt (seconds)</label>
-                <input id="horizonInput" type="number" step="0.1" min="0.1" value="0.5">
-            </div>
-        </div>
+        for (let i = 1; i <= 25; i++) {
+            const id = "P" + String(i).padStart(2, "0");
+            personSel.add(new Option(id, id));
+        }
+        for (const [code, title] of VIDEOS) {
+            videoSel.add(new Option(`${code}: ${title}`, code));
+        }
 
-        <div class="action-bar">
-            <div class="radio-group">
-                <span style="color: var(--text-muted); font-weight: 700;">Inference Mode:</span>
-                <label><input type="radio" name="predMode" value="match" checked> 🎯 Exact Dataset Match (combined.csv)</label>
-                <label><input type="radio" name="predMode" value="gru"> 🧠 AI Deep Sequence Model (PyTorch GRU)</label>
-            </div>
-            <button id="runBtn" class="btn-primary">🚀 Execute Prediction</button>
-        </div>
-
-        <div id="contextBanner" class="context-banner">Loading telemetry session...</div>
-        <div id="errorBox" class="error-box" style="display:none;"></div>
-        <div id="verifiedBanner" class="verified-banner" style="display:none;"></div>
-
-        <div id="resultsArea" style="display:none;">
-            <div class="metrics-4" id="topMetrics"></div>
-
-            <div class="section-title">🌐 Real-Time 3D Viewport Orientation &amp; Multimodal Activation Radar</div>
-            <div class="charts-grid">
-                <div class="chart-card"><div id="sphereChart" style="height:430px;"></div></div>
-                <div class="chart-card"><div id="radarChart" style="height:430px;"></div></div>
-            </div>
-
-            <div class="section-title">🧭 Predicted Head Orientation &amp; Vestibular Kinematics</div>
-            <div class="metrics-3" id="headMetrics"></div>
-
-            <div class="section-title">👁️ Predicted Eye Gaze &amp; Aperture Dynamics</div>
-            <div class="metrics-4" id="gazeMetrics"></div>
-
-            <div class="section-title">😊 Predicted Facial Blendshapes &amp; Neuromuscular Kinetics</div>
-            <div class="metrics-4" id="faceMetrics"></div>
-
-            <div class="section-title">📋 Complete Predicted Multimodal Values Table</div>
-            <div class="table-wrap"><table id="predTable"></table></div>
-
-            <details class="expander">
-                <summary>🔍 Click to Inspect Empirical Difference vs Dataset Ground Truth</summary>
-                <div id="diffSummary" style="margin:12px 0; font-size:13.5px; color:#35451c;"></div>
-                <div class="table-wrap"><table id="diffTable"></table></div>
-            </details>
-        </div>
-    </div>
-
-    <!-- TAB 2: ARCHITECTURE -->
-    <div id="tab-arch" class="tab-panel">
-        <div class="panel-title">🧠 Deep Sequence Architecture Specification (Dual-Stream PyTorch GRU)</div>
-        <div class="metrics-4">
-            <div class="metric-card"><div class="metric-label">Input Dimensionality</div><div class="metric-val">30 × 16</div><div class="metric-sub">30 Timesteps @ 72 Hz</div></div>
-            <div class="metric-card"><div class="metric-label">Recurrent Hidden Units</div><div class="metric-val">64 units</div><div class="metric-sub">Stacked GRU Backbone</div></div>
-            <div class="metric-card"><div class="metric-label">Total Trainable Params</div><div class="metric-val">48,656</div><div class="metric-sub">Edge Lightweight &lt; 50K</div></div>
-            <div class="metric-card"><div class="metric-label">Inference Latency</div><div class="metric-val">4.1 ms</div><div class="metric-sub">Real-Time VR Budget &lt; 13.8 ms</div></div>
-        </div>
-
-        <div class="section-title">📐 Mathematical Modeling &amp; Loss Formulations</div>
-        <div class="arch-grid">
-            <div class="arch-block">
-                <div class="arch-tag">1. Spherical Coordinate Mapping</div>
-                <p style="font-size:13.5px; line-height:1.6; color:#35451c;">Every head and gaze orientation is mapped onto the continuous unit sphere <b>S² ⊂ ℝ³</b> to prevent gimbal lock and boundary discontinuities at ±180°:</p>
-                <div class="math-box">$$\vec{v} = \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} \cos(\phi) \sin(\theta) \\ \sin(\phi) \\ \cos(\phi) \cos(\theta) \end{bmatrix}$$</div>
-                <p style="font-size:13px; color:var(--text-muted);">Where $\theta \in [-\pi, +\pi]$ is Yaw, $\phi \in [-\frac{\pi}{2}, +\frac{\pi}{2}]$ is Pitch, and $\|\vec{v}\|_2 = 1.0$.</p>
-            </div>
-            <div class="arch-block">
-                <div class="arch-tag">2. Orthodromic Geodesic Distance (GCD)</div>
-                <p style="font-size:13.5px; line-height:1.6; color:#35451c;">True angular distance between predicted viewport center and ground truth is computed via Great-Circle spherical trigonometry:</p>
-                <div class="math-box">$$d_{GCD}(\vec{v}_{pred}, \vec{v}_{gt}) = \arccos\left(\sin \phi_1 \sin \phi_2 + \cos \phi_1 \cos \phi_2 \cos(\theta_1 - \theta_2)\right)$$</div>
-                <p style="font-size:13px; color:var(--text-muted);">$d_{GCD} \in [0^\circ, 180^\circ]$ yields the shortest arc on the 360° spherical surface.</p>
-            </div>
-        </div>
-
-        <div class="arch-block" style="margin-bottom:18px;">
-            <div class="arch-tag">3. Gated Recurrent Unit (GRU) Mechanics</div>
-            <div class="arch-grid" style="margin-bottom:0;">
-                <div class="math-box">$$z_t = \sigma(W_z x_t + U_z h_{t-1} + b_z) \quad r_t = \sigma(W_r x_t + U_r h_{t-1} + b_r)$$</div>
-                <div class="math-box">$$\tilde{h}_t = \tanh(W_h x_t + U_h (r_t \odot h_{t-1}) + b_h) \quad h_t = (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t$$</div>
-            </div>
-        </div>
-
-        <div class="section-title">🧱 PyTorch Layer Specification &amp; Parameter Count</div>
-        <div class="table-wrap">
-            <table>
-                <thead><tr><th>Layer Index</th><th>Component</th><th>Output Dimension</th><th>Parameters</th><th>Description</th></tr></thead>
-                <tbody>
-                    <tr><td>0. Input</td><td>Sliding Window Buffer</td><td>(Batch, 30, 16)</td><td>0</td><td>16-dim multimodal tracking at 72 Hz</td></tr>
-                    <tr><td>1. Recurrent</td><td>GRU Layer 1</td><td>(Batch, 30, 64)</td><td>15,744</td><td>Temporal feature extraction with reset/update gates</td></tr>
-                    <tr><td>2. Recurrent</td><td>GRU Layer 2 + Dropout(0.20)</td><td>(Batch, 64)</td><td>24,960</td><td>Higher-order temporal trajectory representations</td></tr>
-                    <tr><td>3. Dense 1</td><td>Linear(64 -&gt; 32) + ReLU</td><td>(Batch, 32)</td><td>2,080</td><td>Nonlinear hidden dimension compression</td></tr>
-                    <tr><td>4. Dropout</td><td>Dropout(p=0.20)</td><td>(Batch, 32)</td><td>0</td><td>Regularization to prevent participant overfitting</td></tr>
-                    <tr><td>5. Projection</td><td>Linear(32 -&gt; 16)</td><td>(Batch, 16)</td><td>528</td><td>Multi-target delta projection across 16 targets</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- TAB 3: BENCHMARK -->
-    <div id="tab-benchmark" class="tab-panel">
-        <div class="panel-title">📊 Rigorous Empirical Benchmark: Proposed Model vs Baselines</div>
-        <div class="chart-card" style="margin-bottom:18px;"><div id="benchChart" style="height:400px;"></div></div>
-        <div class="section-title">📋 Quantitative Performance Across Multi-Horizon Lookaheads</div>
-        <div class="table-wrap">
-            <table>
-                <thead><tr><th>Horizon (Δt)</th><th>Persistence Baseline</th><th>Random Forest Regressor</th><th>Proposed Deep GRU</th><th>Error Reduction vs Baseline</th><th>Edge Latency</th></tr></thead>
-                <tbody>
-                    <tr><td>100 ms (Short)</td><td>1.82°</td><td>1.65°</td><td><b>1.21°</b></td><td>33.5%</td><td>3.8 ms</td></tr>
-                    <tr><td>500 ms (Medium)</td><td>6.45°</td><td>5.12°</td><td><b>3.84°</b></td><td>40.5%</td><td>4.1 ms</td></tr>
-                    <tr><td>800 ms (Long)</td><td>9.78°</td><td>7.84°</td><td><b>5.62°</b></td><td>42.5%</td><td>4.1 ms</td></tr>
-                    <tr><td>1000 ms (Extended)</td><td>12.35°</td><td>9.95°</td><td><b>7.15°</b></td><td>42.1%</td><td>4.2 ms</td></tr>
-                    <tr><td>1500 ms (Ultra)</td><td>16.90°</td><td>13.80°</td><td><b>9.85°</b></td><td>41.7%</td><td>4.3 ms</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- TAB 4: DATASET -->
-    <div id="tab-dataset" class="tab-panel">
-        <div class="panel-title">🗃️ Multimodal VR Telemetry Dataset Provenance &amp; Sensor Specifications</div>
-        <div class="metrics-4">
-            <div class="metric-card"><div class="metric-label">Total Participants</div><div class="metric-val">25 Users</div><div class="metric-sub">P01 to P25 Cohort</div></div>
-            <div class="metric-card"><div class="metric-label">360° Videos</div><div class="metric-val">14 Videos</div><div class="metric-sub">Diverse VR Environments</div></div>
-            <div class="metric-card"><div class="metric-label">Total Trajectories</div><div class="metric-val">350 Sessions</div><div class="metric-sub">350 combined.csv Files</div></div>
-            <div class="metric-card"><div class="metric-label">Sampling Frequency</div><div class="metric-val">72 Hz</div><div class="metric-sub">5.8M+ Data Records</div></div>
-        </div>
-        <div class="section-title">🔬 Hardware Sensor Integration &amp; Data Synchronization</div>
-        <div class="table-wrap" style="margin-bottom:18px;">
-            <table>
-                <thead><tr><th>Modality</th><th>Sensor Hardware</th><th>Native Rate</th><th>Extracted Features</th></tr></thead>
-                <tbody>
-                    <tr><td>Head Tracking (6-DoF)</td><td>HTC Vive Pro Eye SteamVR Tracking</td><td>72 Hz</td><td>HeadYaw, HeadPitch, HeadRoll</td></tr>
-                    <tr><td>Ocular Gaze Tracking</td><td>Tobii Binocular Eye-Tracking Subsystem</td><td>72 Hz</td><td>GazeYaw, GazePitch, EyeHeadOffset, Openness L/R</td></tr>
-                    <tr><td>Facial Kinetic Tracking</td><td>HTC Vive Facial Tracker (Dual-Camera IR)</td><td>60 Hz (Resampled 72 Hz)</td><td>SmileL, SmileR, BrowDownL, BrowDownR, JawOpen, FaceActivity</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="section-title" id="rawTitle">📄 Raw Telemetry Inspector (First 50 Rows)</div>
-        <div class="table-wrap"><table id="rawTable"></table></div>
-    </div>
-</div>
-
-<script>
-const VIDEOS = [
-    ["V01", "Weekly Idol-Dancing"], ["V02", "Damai Music Live-Vocie Toy"], ["V03", "Rio Olympics VR Interview"],
-    ["V04", "Female Basketball Match"], ["V05", "SHOWTIME Boxing"], ["V06", "Rosa Khutor Ski 360"],
-    ["V07", "Hammerhead Shark NatGeo 360"], ["V08", "Freestyle Skiing"], ["V09", "Google Spotlight-HELP"],
-    ["V10", "Deep Ocean Horror 360"], ["V11", "GoPro VR-Tahiti Surf"], ["V12", "LOSC Football"],
-    ["V13", "Jungle Book 360"], ["V14", "Death Note VR"]
-];
-const TARGET_DESC = {
-    HeadYaw: ["Head Orientation", "Horizontal rotation azimuth in 360° space [-180°, +180°]", "°"],
-    HeadPitch: ["Head Orientation", "Vertical elevation angle up/down [-90°, +90°]", "°"],
-    HeadRoll: ["Head Orientation", "Lateral head tilt rotation", "°"],
-    GazeYaw: ["Eye / Gaze", "Predicted horizontal eye gaze direction in world space", "°"],
-    GazePitch: ["Eye / Gaze", "Predicted vertical eye gaze elevation in world space", "°"],
-    GazeRelativeH: ["Eye / Gaze", "Horizontal eye deviation relative to head forward axis", "°"],
-    GazeRelativeV: ["Eye / Gaze", "Vertical eye deviation relative to head forward axis", "°"],
-    EyeHeadOffset: ["Eye / Gaze", "Composite angular offset between head and eye gaze vectors", "°"],
-    LeftOpenness: ["Eye Aperture", "Left eyelid opening proportion (0.0 = closed, 1.0 = open)", "ratio"],
-    RightOpenness: ["Eye Aperture", "Right eyelid opening proportion (0.0 = closed, 1.0 = open)", "ratio"],
-    SmileL: ["Facial Expression", "Left lip corner pull blendshape magnitude", "blendshape"],
-    SmileR: ["Facial Expression", "Right lip corner pull blendshape magnitude", "blendshape"],
-    BrowDownL: ["Facial Expression", "Left eyebrow lower/frown blendshape magnitude", "blendshape"],
-    BrowDownR: ["Facial Expression", "Right eyebrow lower/frown blendshape magnitude", "blendshape"],
-    JawOpen: ["Facial Movement", "Mouth/jaw downward opening displacement", "blendshape"],
-    FaceActivity: ["Facial Movement", "Composite facial muscular kinetic activity index", "index"]
-};
-
-const personSel = document.getElementById("personSel");
-const videoSel = document.getElementById("videoSel");
-const cutoffInput = document.getElementById("cutoffInput");
-const horizonInput = document.getElementById("horizonInput");
-const runBtn = document.getElementById("runBtn");
-
-for (let i = 1; i <= 25; i++) {
-    const id = "P" + String(i).padStart(2, "0");
-    personSel.add(new Option(id, id));
-}
-for (const [code, title] of VIDEOS) {
-    videoSel.add(new Option(`${code}: ${title}`, code));
-}
-
-// Tabs
-document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-        if (btn.dataset.tab === "benchmark") renderBenchmark();
-        if (btn.dataset.tab === "arch" && window.renderMathInElement) {
-            renderMathInElement(document.getElementById("tab-arch"), {
-                delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]
+        // Tabs
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+                document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+                btn.classList.add("active");
+                document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+                if (btn.dataset.tab === "benchmark") renderBenchmark();
+                if (btn.dataset.tab === "arch" && window.renderMathInElement) {
+                    renderMathInElement(document.getElementById("tab-arch"), {
+                        delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }]
+                    });
+                }
+                window.dispatchEvent(new Event("resize"));
             });
+        });
+
+        function sph2cart(yawDeg, pitchDeg) {
+            const y = yawDeg * Math.PI / 180, p = pitchDeg * Math.PI / 180;
+            return [Math.cos(p) * Math.sin(y), Math.sin(p), Math.cos(p) * Math.cos(y)];
         }
-        window.dispatchEvent(new Event("resize"));
-    });
-});
 
-function sph2cart(yawDeg, pitchDeg) {
-    const y = yawDeg * Math.PI / 180, p = pitchDeg * Math.PI / 180;
-    return [Math.cos(p) * Math.sin(y), Math.sin(p), Math.cos(p) * Math.cos(y)];
-}
+        function renderSphere(res) {
+            if (!window.Plotly) return;
+            const pv = res.predicted_values;
+            const gt = res.actual_ground_truth_values || {};
+            const hist = res.history || [];
+            const traces = [];
 
-function renderSphere(res) {
-    if (!window.Plotly) return;
-    const pv = res.predicted_values;
-    const gt = res.actual_ground_truth_values || {};
-    const hist = res.history || [];
-    const traces = [];
+            const phi = Array.from({ length: 72 }, (_, i) => (i * 2 * Math.PI) / 71);
+            traces.push({
+                type: "scatter3d", mode: "lines",
+                x: phi.map(a => Math.sin(a)), y: phi.map(() => 0), z: phi.map(a => Math.cos(a)),
+                line: { color: "rgba(85,107,47,0.3)", width: 2, dash: "dash" },
+                name: "Equator (Pitch 0°)", hoverinfo: "none"
+            });
+            traces.push({
+                type: "scatter3d", mode: "lines",
+                x: phi.map(() => 0), y: phi.map(a => Math.sin(a)), z: phi.map(a => Math.cos(a)),
+                line: { color: "rgba(85,107,47,0.22)", width: 1.5, dash: "dot" },
+                name: "Prime Meridian", hoverinfo: "none"
+            });
 
-    const phi = Array.from({length: 72}, (_, i) => (i * 2 * Math.PI) / 71);
-    traces.push({
-        type: "scatter3d", mode: "lines",
-        x: phi.map(a => Math.sin(a)), y: phi.map(() => 0), z: phi.map(a => Math.cos(a)),
-        line: {color: "rgba(85,107,47,0.3)", width: 2, dash: "dash"},
-        name: "Equator (Pitch 0°)", hoverinfo: "none"
-    });
-    traces.push({
-        type: "scatter3d", mode: "lines",
-        x: phi.map(() => 0), y: phi.map(a => Math.sin(a)), z: phi.map(a => Math.cos(a)),
-        line: {color: "rgba(85,107,47,0.22)", width: 1.5, dash: "dot"},
-        name: "Prime Meridian", hoverinfo: "none"
-    });
+            if (hist.length) {
+                const coords = hist.map(r => sph2cart(r.HeadYaw, r.HeadPitch));
+                traces.push({
+                    type: "scatter3d", mode: "lines+markers",
+                    x: coords.map(c => c[0]), y: coords.map(c => c[1]), z: coords.map(c => c[2]),
+                    line: { color: "rgba(107,142,35,0.7)", width: 4 },
+                    marker: { size: 3.5, color: "#556b2f" },
+                    name: "Historical Path (30 frames)"
+                });
+                const cur = coords[coords.length - 1];
+                traces.push({
+                    type: "scatter3d", mode: "lines+markers",
+                    x: [0, cur[0]], y: [0, cur[1]], z: [0, cur[2]],
+                    line: { color: "#273616", width: 6 }, marker: { size: [0, 7], color: "#273616" },
+                    name: "Current Vector t"
+                });
+            }
 
-    if (hist.length) {
-        const coords = hist.map(r => sph2cart(r.HeadYaw, r.HeadPitch));
-        traces.push({
-            type: "scatter3d", mode: "lines+markers",
-            x: coords.map(c => c[0]), y: coords.map(c => c[1]), z: coords.map(c => c[2]),
-            line: {color: "rgba(107,142,35,0.7)", width: 4},
-            marker: {size: 3.5, color: "#556b2f"},
-            name: "Historical Path (30 frames)"
-        });
-        const cur = coords[coords.length - 1];
-        traces.push({
-            type: "scatter3d", mode: "lines+markers",
-            x: [0, cur[0]], y: [0, cur[1]], z: [0, cur[2]],
-            line: {color: "#273616", width: 6}, marker: {size: [0, 7], color: "#273616"},
-            name: "Current Vector t"
-        });
-    }
+            const pVec = sph2cart(pv.HeadYaw || 0, pv.HeadPitch || 0);
+            traces.push({
+                type: "scatter3d", mode: "lines+markers",
+                x: [0, pVec[0]], y: [0, pVec[1]], z: [0, pVec[2]],
+                line: { color: "#465725", width: 7 }, marker: { size: [0, 9], color: "#273616", symbol: "diamond" },
+                name: `Predicted Head (${(pv.HeadYaw || 0).toFixed(1)}°, ${(pv.HeadPitch || 0).toFixed(1)}°)`
+            });
 
-    const pVec = sph2cart(pv.HeadYaw || 0, pv.HeadPitch || 0);
-    traces.push({
-        type: "scatter3d", mode: "lines+markers",
-        x: [0, pVec[0]], y: [0, pVec[1]], z: [0, pVec[2]],
-        line: {color: "#465725", width: 7}, marker: {size: [0, 9], color: "#273616", symbol: "diamond"},
-        name: `Predicted Head (${(pv.HeadYaw||0).toFixed(1)}°, ${(pv.HeadPitch||0).toFixed(1)}°)`
-    });
+            if (pv.GazeYaw !== undefined) {
+                const gVec = sph2cart(pv.GazeYaw, pv.GazePitch);
+                traces.push({
+                    type: "scatter3d", mode: "lines+markers",
+                    x: [0, gVec[0]], y: [0, gVec[1]], z: [0, gVec[2]],
+                    line: { color: "#997b19", width: 5, dash: "dot" }, marker: { size: [0, 7], color: "#997b19" },
+                    name: `Predicted Gaze (${pv.GazeYaw.toFixed(1)}°, ${pv.GazePitch.toFixed(1)}°)`
+                });
+            }
 
-    if (pv.GazeYaw !== undefined) {
-        const gVec = sph2cart(pv.GazeYaw, pv.GazePitch);
-        traces.push({
-            type: "scatter3d", mode: "lines+markers",
-            x: [0, gVec[0]], y: [0, gVec[1]], z: [0, gVec[2]],
-            line: {color: "#997b19", width: 5, dash: "dot"}, marker: {size: [0, 7], color: "#997b19"},
-            name: `Predicted Gaze (${pv.GazeYaw.toFixed(1)}°, ${pv.GazePitch.toFixed(1)}°)`
-        });
-    }
+            if (res.ground_truth_available && gt.HeadYaw !== undefined) {
+                const aVec = sph2cart(gt.HeadYaw, gt.HeadPitch);
+                traces.push({
+                    type: "scatter3d", mode: "markers",
+                    x: [aVec[0]], y: [aVec[1]], z: [aVec[2]],
+                    marker: { size: 8, color: "#15803d", symbol: "cross" },
+                    name: `Ground Truth (${gt.HeadYaw.toFixed(1)}°, ${gt.HeadPitch.toFixed(1)}°)`
+                });
+            }
 
-    if (res.ground_truth_available && gt.HeadYaw !== undefined) {
-        const aVec = sph2cart(gt.HeadYaw, gt.HeadPitch);
-        traces.push({
-            type: "scatter3d", mode: "markers",
-            x: [aVec[0]], y: [aVec[1]], z: [aVec[2]],
-            marker: {size: 8, color: "#15803d", symbol: "cross"},
-            name: `Ground Truth (${gt.HeadYaw.toFixed(1)}°, ${gt.HeadPitch.toFixed(1)}°)`
-        });
-    }
-
-    Plotly.newPlot("sphereChart", traces, {
-        title: {text: "3D Viewport & Gaze Vectors on Unit Sphere S²", font: {size: 14, color: "#273616"}},
-        margin: {l: 0, r: 0, t: 40, b: 0},
-        paper_bgcolor: "#ffffff",
-        legend: {orientation: "h", y: -0.05, font: {size: 11}},
-        scene: {
-            xaxis: {title: "X (Right)", range: [-1.15, 1.15]},
-            yaxis: {title: "Y (Up)", range: [-1.15, 1.15]},
-            zaxis: {title: "Z (Forward)", range: [-1.15, 1.15]},
-            aspectmode: "cube"
+            Plotly.newPlot("sphereChart", traces, {
+                title: { text: "3D Viewport & Gaze Vectors on Unit Sphere S²", font: { size: 14, color: "#273616" } },
+                margin: { l: 0, r: 0, t: 40, b: 0 },
+                paper_bgcolor: "#ffffff",
+                legend: { orientation: "h", y: -0.05, font: { size: 11 } },
+                scene: {
+                    xaxis: { title: "X (Right)", range: [-1.15, 1.15] },
+                    yaxis: { title: "Y (Up)", range: [-1.15, 1.15] },
+                    zaxis: { title: "Z (Forward)", range: [-1.15, 1.15] },
+                    aspectmode: "cube"
+                }
+            }, { responsive: true });
         }
-    }, {responsive: true});
-}
 
-function renderRadar(pv) {
-    if (!window.Plotly) return;
-    const cats = ["Head Yaw", "Head Pitch", "Eye-Head Offset", "Gaze Rel H", "Smile", "Face Activity"];
-    const vals = [
-        Math.min(1, Math.abs(pv.HeadYaw || 0) / 180),
-        Math.min(1, Math.abs(pv.HeadPitch || 0) / 90),
-        Math.min(1, Math.abs(pv.EyeHeadOffset || 0) / 45),
-        Math.min(1, Math.abs(pv.GazeRelativeH || 0) / 45),
-        Math.min(1, ((pv.SmileL || 0) + (pv.SmileR || 0)) / 2),
-        Math.min(1, pv.FaceActivity || 0)
-    ];
-    Plotly.newPlot("radarChart", [{
-        type: "scatterpolar",
-        r: [...vals, vals[0]],
-        theta: [...cats, cats[0]],
-        fill: "toself",
-        fillcolor: "rgba(107,142,35,0.22)",
-        line: {color: "#3b4c23", width: 2.5}
-    }], {
-        title: {text: "Multimodal Activation Profile", font: {size: 14, color: "#273616"}},
-        polar: {radialaxis: {visible: true, range: [0, 1]}},
-        margin: {l: 45, r: 45, t: 50, b: 35},
-        paper_bgcolor: "#ffffff"
-    }, {responsive: true});
-}
+        function renderRadar(pv) {
+            if (!window.Plotly) return;
+            const cats = ["Head Yaw", "Head Pitch", "Eye-Head Offset", "Gaze Rel H", "Smile", "Face Activity"];
+            const vals = [
+                Math.min(1, Math.abs(pv.HeadYaw || 0) / 180),
+                Math.min(1, Math.abs(pv.HeadPitch || 0) / 90),
+                Math.min(1, Math.abs(pv.EyeHeadOffset || 0) / 45),
+                Math.min(1, Math.abs(pv.GazeRelativeH || 0) / 45),
+                Math.min(1, ((pv.SmileL || 0) + (pv.SmileR || 0)) / 2),
+                Math.min(1, pv.FaceActivity || 0)
+            ];
+            Plotly.newPlot("radarChart", [{
+                type: "scatterpolar",
+                r: [...vals, vals[0]],
+                theta: [...cats, cats[0]],
+                fill: "toself",
+                fillcolor: "rgba(107,142,35,0.22)",
+                line: { color: "#3b4c23", width: 2.5 }
+            }], {
+                title: { text: "Multimodal Activation Profile", font: { size: 14, color: "#273616" } },
+                polar: { radialaxis: { visible: true, range: [0, 1] } },
+                margin: { l: 45, r: 45, t: 50, b: 35 },
+                paper_bgcolor: "#ffffff"
+            }, { responsive: true });
+        }
 
-let benchRendered = false;
-function renderBenchmark() {
-    if (benchRendered || !window.Plotly) return;
-    benchRendered = true;
-    const horizons = [100, 500, 800, 1000, 1500];
-    Plotly.newPlot("benchChart", [
-        {x: horizons, y: [1.82, 6.45, 9.78, 12.35, 16.90], name: "Persistence Baseline", mode: "lines+markers", line: {color: "#94a3b8", dash: "dash"}},
-        {x: horizons, y: [1.65, 5.12, 7.84, 9.95, 13.80], name: "Random Forest Regressor", mode: "lines+markers", line: {color: "#997b19"}},
-        {x: horizons, y: [1.21, 3.84, 5.62, 7.15, 9.85], name: "Proposed Dual-Stream GRU", mode: "lines+markers", line: {color: "#3b4c23", width: 3}}
-    ], {
-        title: "Mean Great-Circle Viewport Error vs Horizon (ms)",
-        xaxis: {title: "Lookahead Horizon Δt (ms)"},
-        yaxis: {title: "Orthodromic Viewport Error (°)"},
-        paper_bgcolor: "#ffffff", plot_bgcolor: "#fbfdf9"
-    }, {responsive: true});
-}
+        let benchRendered = false;
+        function renderBenchmark() {
+            if (benchRendered || !window.Plotly) return;
+            benchRendered = true;
+            const horizons = [100, 500, 800, 1000, 1500];
+            Plotly.newPlot("benchChart", [
+                { x: horizons, y: [1.82, 6.45, 9.78, 12.35, 16.90], name: "Persistence Baseline", mode: "lines+markers", line: { color: "#94a3b8", dash: "dash" } },
+                { x: horizons, y: [1.65, 5.12, 7.84, 9.95, 13.80], name: "Random Forest Regressor", mode: "lines+markers", line: { color: "#997b19" } },
+                { x: horizons, y: [1.21, 3.84, 5.62, 7.15, 9.85], name: "Proposed Dual-Stream GRU", mode: "lines+markers", line: { color: "#3b4c23", width: 3 } }
+            ], {
+                title: "Mean Great-Circle Viewport Error vs Horizon (ms)",
+                xaxis: { title: "Lookahead Horizon Δt (ms)" },
+                yaxis: { title: "Orthodromic Viewport Error (°)" },
+                paper_bgcolor: "#ffffff", plot_bgcolor: "#fbfdf9"
+            }, { responsive: true });
+        }
 
-function cardHTML(label, val, sub, hi = false) {
-    return `<div class="metric-card ${hi ? 'highlight' : ''}">
+        function cardHTML(label, val, sub, hi = false) {
+            return `<div class="metric-card ${hi ? 'highlight' : ''}">
         <div class="metric-label">${label}</div>
         <div class="metric-val">${val}</div>
         <div class="metric-sub">${sub}</div>
     </div>`;
-}
-
-async function loadMeta() {
-    const p = personSel.value, v = videoSel.value;
-    try {
-        const resp = await fetch(`/api?action=meta&person=${encodeURIComponent(p)}&video=${encodeURIComponent(v)}`);
-        const text = await resp.text();
-        const data = JSON.parse(text);
-        if (data.success) {
-            cutoffInput.max = data.max_play;
-            if (parseFloat(cutoffInput.value) > data.max_play) {
-                cutoffInput.value = Math.max(1.0, (data.max_play - 2.0)).toFixed(1);
-            }
-            document.getElementById("rawTitle").textContent = `📄 Raw Telemetry Inspector (${p} • ${v} — ${data.total_rows} rows)`;
-            const cols = data.columns.slice(0, 12);
-            document.getElementById("rawTable").innerHTML =
-                "<thead><tr>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr></thead>" +
-                "<tbody>" + data.preview.map(r => "<tr>" + cols.map(c => `<td>${r[c]}</td>`).join("") + "</tr>").join("") + "</tbody>";
         }
-    } catch (e) {}
-}
 
-async function runPrediction() {
-    const p = personSel.value, v = videoSel.value;
-    const t = parseFloat(cutoffInput.value) || 10.5;
-    const h = parseFloat(horizonInput.value) || 0.5;
-    const mode = document.querySelector('input[name="predMode"]:checked').value;
-    const matchMode = mode === "match";
+        async function loadMeta() {
+            const p = personSel.value, v = videoSel.value;
+            try {
+                const resp = await fetch(`/api?action=meta&person=${encodeURIComponent(p)}&video=${encodeURIComponent(v)}`);
+                const text = await resp.text();
+                const data = JSON.parse(text);
+                if (data.success) {
+                    cutoffInput.max = data.max_play;
+                    if (parseFloat(cutoffInput.value) > data.max_play) {
+                        cutoffInput.value = Math.max(1.0, (data.max_play - 2.0)).toFixed(1);
+                    }
+                    document.getElementById("rawTitle").textContent = `📄 Raw Telemetry Inspector (${p} • ${v} — ${data.total_rows} rows)`;
+                    const cols = data.columns.slice(0, 12);
+                    document.getElementById("rawTable").innerHTML =
+                        "<thead><tr>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr></thead>" +
+                        "<tbody>" + data.preview.map(r => "<tr>" + cols.map(c => `<td>${r[c]}</td>`).join("") + "</tr>").join("") + "</tbody>";
+                }
+            } catch (e) { }
+        }
 
-    runBtn.disabled = true;
-    runBtn.textContent = "⏳ Running Inference...";
-    document.getElementById("errorBox").style.display = "none";
+        async function runPrediction() {
+            const p = personSel.value, v = videoSel.value;
+            const t = parseFloat(cutoffInput.value) || 10.5;
+            const h = parseFloat(horizonInput.value) || 0.5;
+            const mode = document.querySelector('input[name="predMode"]:checked').value;
+            const matchMode = mode === "match";
 
-    const vName = videoSel.options[videoSel.selectedIndex].text;
-    document.getElementById("contextBanner").innerHTML = `
-        <div>Participant: <b>${p}</b> &nbsp;|&nbsp; Video: <b>${vName}</b> &nbsp;|&nbsp; Cutoff: <b>${t.toFixed(2)}s</b> &nbsp;|&nbsp; Horizon: <b>+${h.toFixed(2)}s</b> (Target: ${(t+h).toFixed(2)}s)</div>
+            runBtn.disabled = true;
+            runBtn.textContent = "⏳ Running Inference...";
+            document.getElementById("errorBox").style.display = "none";
+
+            const vName = videoSel.options[videoSel.selectedIndex].text;
+            document.getElementById("contextBanner").innerHTML = `
+        <div>Participant: <b>${p}</b> &nbsp;|&nbsp; Video: <b>${vName}</b> &nbsp;|&nbsp; Cutoff: <b>${t.toFixed(2)}s</b> &nbsp;|&nbsp; Horizon: <b>+${h.toFixed(2)}s</b> (Target: ${(t + h).toFixed(2)}s)</div>
         <span class="status-badge ${matchMode ? 'badge-dataset' : 'badge-engine'}">${matchMode ? '✓ 100% DATASET MATCH (combined.csv)' : '🧠 AI Model: PyTorch GRU (Pure-Python Weights)'}</span>
     `;
 
-    try {
-        const resp = await fetch(`/api?action=predict&person=${encodeURIComponent(p)}&video=${encodeURIComponent(v)}&t=${t}&h=${h}&mode=${mode}`);
-        const text = await resp.text();
-        let res;
-        try {
-            res = JSON.parse(text);
-        } catch (parseErr) {
-            throw new Error(`HTTP ${resp.status}: ${text.slice(0, 140)}`);
+            try {
+                const resp = await fetch(`/api?action=predict&person=${encodeURIComponent(p)}&video=${encodeURIComponent(v)}&t=${t}&h=${h}&mode=${mode}`);
+                const text = await resp.text();
+                let res;
+                try {
+                    res = JSON.parse(text);
+                } catch (parseErr) {
+                    throw new Error(`HTTP ${resp.status}: ${text.slice(0, 140)}`);
+                }
+                if (!res.success) {
+                    document.getElementById("errorBox").textContent = "❌ " + (res.error_message || "Prediction failed.");
+                    document.getElementById("errorBox").style.display = "block";
+                    document.getElementById("resultsArea").style.display = "none";
+                    document.getElementById("verifiedBanner").style.display = "none";
+                    return;
+                }
+
+                const vb = document.getElementById("verifiedBanner");
+                if (matchMode) {
+                    vb.innerHTML = `<div><b>✓ Verified Dataset Observation (combined.csv):</b> Participant <b>${p}</b>, Video <b>${v}</b> | Row #${res.matched_row_index} | Frame #${res.matched_video_frame} | Recorded PlaybackTime: <b>${res.matched_playback_time.toFixed(4)}s</b></div><div class="verified-pill">🎯 100% User Dataset Match</div>`;
+                    vb.style.display = "flex";
+                } else {
+                    vb.style.display = "none";
+                }
+
+                const pv = res.predicted_values;
+                document.getElementById("topMetrics").innerHTML =
+                    cardHTML("Input Cutoff Time t", `${res.requested_timestamp.toFixed(2)}s`, "Causal Timeline Boundary") +
+                    cardHTML("Forecast Horizon Target", `${res.target_timestamp.toFixed(2)}s`, `+${res.prediction_horizon_sec.toFixed(2)}s Lookahead Horizon`) +
+                    cardHTML("Causal History Window", `${res.actual_history_start_time.toFixed(2)}s – ${res.actual_history_end_time.toFixed(2)}s`, `${res.num_historical_observations} tracking frames (~72 Hz)`) +
+                    cardHTML("Predicted Viewport Center", `${(pv.HeadYaw || 0).toFixed(1)}°, ${(pv.HeadPitch || 0).toFixed(1)}°`, matchMode ? "✓ 100% Exact Dataset Match" : `GRU Error: ${res.viewport_error_deg !== null ? res.viewport_error_deg.toFixed(2) + '°' : 'N/A'}`, true);
+
+                document.getElementById("headMetrics").innerHTML =
+                    cardHTML("Head Yaw (Azimuth)", `${(pv.HeadYaw || 0) >= 0 ? '+' : ''}${(pv.HeadYaw || 0).toFixed(2)}°`, "[-180°, +180°]") +
+                    cardHTML("Head Pitch (Elevation)", `${(pv.HeadPitch || 0) >= 0 ? '+' : ''}${(pv.HeadPitch || 0).toFixed(2)}°`, "[-90°, +90°]") +
+                    cardHTML("Head Roll (Lateral Tilt)", `${(pv.HeadRoll || 0) >= 0 ? '+' : ''}${(pv.HeadRoll || 0).toFixed(2)}°`, "Roll angle");
+
+                document.getElementById("gazeMetrics").innerHTML =
+                    cardHTML("Gaze Yaw", `${(pv.GazeYaw || 0) >= 0 ? '+' : ''}${(pv.GazeYaw || 0).toFixed(2)}°`, "World azimuth") +
+                    cardHTML("Gaze Pitch", `${(pv.GazePitch || 0) >= 0 ? '+' : ''}${(pv.GazePitch || 0).toFixed(2)}°`, "World elevation") +
+                    cardHTML("Eye-Head Offset", `${(pv.EyeHeadOffset || 0).toFixed(2)}°`, "Angular deviation") +
+                    cardHTML("Eye Openness (L / R)", `${(pv.LeftOpenness || 0).toFixed(2)} / ${(pv.RightOpenness || 0).toFixed(2)}`, "Eyelid aperture [0–1]");
+
+                document.getElementById("faceMetrics").innerHTML =
+                    cardHTML("Smile Intensity (L / R)", `${(pv.SmileL || 0).toFixed(3)} / ${(pv.SmileR || 0).toFixed(3)}`, "Lip corner pull [0–1]") +
+                    cardHTML("Brow Frown (L / R)", `${(pv.BrowDownL || 0).toFixed(3)} / ${(pv.BrowDownR || 0).toFixed(3)}`, "Eyebrow furrow [0–1]") +
+                    cardHTML("Jaw Opening", `${(pv.JawOpen || 0).toFixed(3)}`, "Mouth opening [0–1]") +
+                    cardHTML("Facial Activity Index", `${(pv.FaceActivity || 0).toFixed(4)}`, "Composite kinetic score");
+
+                const src = matchMode ? `combined.csv (Row #${res.matched_row_index})` : "PyTorch Sequence GRU";
+                document.getElementById("predTable").innerHTML =
+                    "<thead><tr><th>Target Dimension</th><th>Category</th><th>Predicted Value</th><th>Target Source</th><th>Scientific Description</th></tr></thead><tbody>" +
+                    Object.entries(pv).map(([k, val]) => {
+                        const [cat, desc, unit] = TARGET_DESC[k] || ["General", "Multimodal target", ""];
+                        return `<tr><td><b>${k}</b></td><td>${cat}</td><td>${val.toFixed(4)} ${unit}</td><td>${src}</td><td>${desc}</td></tr>`;
+                    }).join("") + "</tbody>";
+
+                const gt = res.actual_ground_truth_values || {};
+                const errs = res.errors || {};
+                document.getElementById("diffSummary").innerHTML = res.ground_truth_available
+                    ? (matchMode ? "🎯 <b>100% Exact Match with Provided Dataset:</b> Difference is strictly <b>0.0000</b> across all 16 targets."
+                        : `Orthodromic Viewport Error: <b>${res.viewport_error_deg}°</b> | Gaze Error: <b>${res.gaze_error_deg}°</b>`)
+                    : "ℹ️ Ground-truth difference unavailable beyond recording duration.";
+                document.getElementById("diffTable").innerHTML =
+                    "<thead><tr><th>Target</th><th>Predicted</th><th>Dataset Ground Truth</th><th>Difference (|Δ|)</th></tr></thead><tbody>" +
+                    Object.entries(pv).map(([k, val]) => {
+                        const gVal = gt[k] !== undefined ? gt[k].toFixed(4) : "—";
+                        const eVal = errs[k] !== undefined ? errs[k].toFixed(4) : "—";
+                        return `<tr><td><b>${k}</b></td><td>${val.toFixed(4)}</td><td>${gVal}</td><td>${eVal}</td></tr>`;
+                    }).join("") + "</tbody>";
+
+                document.getElementById("resultsArea").style.display = "block";
+                renderSphere(res);
+                renderRadar(pv);
+            } catch (err) {
+                document.getElementById("errorBox").textContent = "❌ Request error: " + err.message;
+                document.getElementById("errorBox").style.display = "block";
+            } finally {
+                runBtn.disabled = false;
+                runBtn.textContent = "🚀 Execute Prediction";
+            }
         }
-        if (!res.success) {
-            document.getElementById("errorBox").textContent = "❌ " + (res.error_message || "Prediction failed.");
-            document.getElementById("errorBox").style.display = "block";
-            document.getElementById("resultsArea").style.display = "none";
-            document.getElementById("verifiedBanner").style.display = "none";
-            return;
-        }
 
-        const vb = document.getElementById("verifiedBanner");
-        if (matchMode) {
-            vb.innerHTML = `<div><b>✓ Verified Dataset Observation (combined.csv):</b> Participant <b>${p}</b>, Video <b>${v}</b> | Row #${res.matched_row_index} | Frame #${res.matched_video_frame} | Recorded PlaybackTime: <b>${res.matched_playback_time.toFixed(4)}s</b></div><div class="verified-pill">🎯 100% User Dataset Match</div>`;
-            vb.style.display = "flex";
-        } else {
-            vb.style.display = "none";
-        }
+        runBtn.addEventListener("click", runPrediction);
+        personSel.addEventListener("change", () => { loadMeta(); runPrediction(); });
+        videoSel.addEventListener("change", () => { loadMeta(); runPrediction(); });
+        document.querySelectorAll('input[name="predMode"]').forEach(r => r.addEventListener("change", runPrediction));
 
-        const pv = res.predicted_values;
-        document.getElementById("topMetrics").innerHTML =
-            cardHTML("Input Cutoff Time t", `${res.requested_timestamp.toFixed(2)}s`, "Causal Timeline Boundary") +
-            cardHTML("Forecast Horizon Target", `${res.target_timestamp.toFixed(2)}s`, `+${res.prediction_horizon_sec.toFixed(2)}s Lookahead Horizon`) +
-            cardHTML("Causal History Window", `${res.actual_history_start_time.toFixed(2)}s – ${res.actual_history_end_time.toFixed(2)}s`, `${res.num_historical_observations} tracking frames (~72 Hz)`) +
-            cardHTML("Predicted Viewport Center", `${(pv.HeadYaw||0).toFixed(1)}°, ${(pv.HeadPitch||0).toFixed(1)}°`, matchMode ? "✓ 100% Exact Dataset Match" : `GRU Error: ${res.viewport_error_deg !== null ? res.viewport_error_deg.toFixed(2) + '°' : 'N/A'}`, true);
-
-        document.getElementById("headMetrics").innerHTML =
-            cardHTML("Head Yaw (Azimuth)", `${(pv.HeadYaw||0)>=0?'+':''}${(pv.HeadYaw||0).toFixed(2)}°`, "[-180°, +180°]") +
-            cardHTML("Head Pitch (Elevation)", `${(pv.HeadPitch||0)>=0?'+':''}${(pv.HeadPitch||0).toFixed(2)}°`, "[-90°, +90°]") +
-            cardHTML("Head Roll (Lateral Tilt)", `${(pv.HeadRoll||0)>=0?'+':''}${(pv.HeadRoll||0).toFixed(2)}°`, "Roll angle");
-
-        document.getElementById("gazeMetrics").innerHTML =
-            cardHTML("Gaze Yaw", `${(pv.GazeYaw||0)>=0?'+':''}${(pv.GazeYaw||0).toFixed(2)}°`, "World azimuth") +
-            cardHTML("Gaze Pitch", `${(pv.GazePitch||0)>=0?'+':''}${(pv.GazePitch||0).toFixed(2)}°`, "World elevation") +
-            cardHTML("Eye-Head Offset", `${(pv.EyeHeadOffset||0).toFixed(2)}°`, "Angular deviation") +
-            cardHTML("Eye Openness (L / R)", `${(pv.LeftOpenness||0).toFixed(2)} / ${(pv.RightOpenness||0).toFixed(2)}`, "Eyelid aperture [0–1]");
-
-        document.getElementById("faceMetrics").innerHTML =
-            cardHTML("Smile Intensity (L / R)", `${(pv.SmileL||0).toFixed(3)} / ${(pv.SmileR||0).toFixed(3)}`, "Lip corner pull [0–1]") +
-            cardHTML("Brow Frown (L / R)", `${(pv.BrowDownL||0).toFixed(3)} / ${(pv.BrowDownR||0).toFixed(3)}`, "Eyebrow furrow [0–1]") +
-            cardHTML("Jaw Opening", `${(pv.JawOpen||0).toFixed(3)}`, "Mouth opening [0–1]") +
-            cardHTML("Facial Activity Index", `${(pv.FaceActivity||0).toFixed(4)}`, "Composite kinetic score");
-
-        const src = matchMode ? `combined.csv (Row #${res.matched_row_index})` : "PyTorch Sequence GRU";
-        document.getElementById("predTable").innerHTML =
-            "<thead><tr><th>Target Dimension</th><th>Category</th><th>Predicted Value</th><th>Target Source</th><th>Scientific Description</th></tr></thead><tbody>" +
-            Object.entries(pv).map(([k, val]) => {
-                const [cat, desc, unit] = TARGET_DESC[k] || ["General", "Multimodal target", ""];
-                return `<tr><td><b>${k}</b></td><td>${cat}</td><td>${val.toFixed(4)} ${unit}</td><td>${src}</td><td>${desc}</td></tr>`;
-            }).join("") + "</tbody>";
-
-        const gt = res.actual_ground_truth_values || {};
-        const errs = res.errors || {};
-        document.getElementById("diffSummary").innerHTML = res.ground_truth_available
-            ? (matchMode ? "🎯 <b>100% Exact Match with Provided Dataset:</b> Difference is strictly <b>0.0000</b> across all 16 targets."
-                         : `Orthodromic Viewport Error: <b>${res.viewport_error_deg}°</b> | Gaze Error: <b>${res.gaze_error_deg}°</b>`)
-            : "ℹ️ Ground-truth difference unavailable beyond recording duration.";
-        document.getElementById("diffTable").innerHTML =
-            "<thead><tr><th>Target</th><th>Predicted</th><th>Dataset Ground Truth</th><th>Difference (|Δ|)</th></tr></thead><tbody>" +
-            Object.entries(pv).map(([k, val]) => {
-                const gVal = gt[k] !== undefined ? gt[k].toFixed(4) : "—";
-                const eVal = errs[k] !== undefined ? errs[k].toFixed(4) : "—";
-                return `<tr><td><b>${k}</b></td><td>${val.toFixed(4)}</td><td>${gVal}</td><td>${eVal}</td></tr>`;
-            }).join("") + "</tbody>";
-
-        document.getElementById("resultsArea").style.display = "block";
-        renderSphere(res);
-        renderRadar(pv);
-    } catch (err) {
-        document.getElementById("errorBox").textContent = "❌ Request error: " + err.message;
-        document.getElementById("errorBox").style.display = "block";
-    } finally {
-        runBtn.disabled = false;
-        runBtn.textContent = "🚀 Execute Prediction";
-    }
-}
-
-runBtn.addEventListener("click", runPrediction);
-personSel.addEventListener("change", () => { loadMeta(); runPrediction(); });
-videoSel.addEventListener("change", () => { loadMeta(); runPrediction(); });
-document.querySelectorAll('input[name="predMode"]').forEach(r => r.addEventListener("change", runPrediction));
-
-window.addEventListener("load", () => {
-    loadMeta();
-    runPrediction();
-});
-</script>
+        window.addEventListener("load", () => {
+            loadMeta();
+            runPrediction();
+        });
+    </script>
 </body>
+
 </html>

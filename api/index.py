@@ -500,3 +500,16 @@ class handler(BaseHTTPRequestHandler):
             return
 
         self._send_json(404, {"error": "Not found"})
+
+
+if __name__ == "__main__":
+    from http.server import ThreadingHTTPServer
+    import os
+
+    port = int(os.environ.get("PORT", "8000"))
+    server = ThreadingHTTPServer(("127.0.0.1", port), handler)
+    print(f"Serving frontend + API preview at http://localhost:{port}/dashboard")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        server.server_close()
