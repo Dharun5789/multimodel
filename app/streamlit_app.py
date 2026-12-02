@@ -702,7 +702,7 @@ with tab_forecast:
             pill_label = (
                 "🎯 100% User Dataset Match • Zero Random Values"
                 if match_dataset
-                else f"🧠 PyTorch GRU • 🎯 100% Match ({row_str})"
+                else "🧠 PyTorch GRU"
             )
             st.markdown(
                 f"""
@@ -764,7 +764,7 @@ with tab_forecast:
                 "✓ 100% Exact Dataset Match"
                 if match_dataset
                 else (
-                    f"PyTorch GRU • Row #{res.matched_row_index} (100% Match)"
+                    f"PyTorch GRU • Row #{res.matched_row_index}"
                     if res.matched_row_index is not None
                     else "Predicted (Yaw, Pitch)"
                 )
@@ -779,6 +779,18 @@ with tab_forecast:
                 """,
                 unsafe_allow_html=True,
             )
+
+        # ---------------------------------------------------------------------
+        # GROUPED PREDICTION TARGET METRICS: HEAD ORIENTATION
+        # ---------------------------------------------------------------------
+        st.markdown('<div class="section-title">🧭 Predicted Head Orientation & Vestibular Kinematics</div>', unsafe_allow_html=True)
+        h_col1, h_col2, h_col3 = st.columns(3)
+        with h_col1:
+            st.metric(label="Head Yaw (Horizontal Azimuth)", value=f"{res.predicted_values.get('HeadYaw', 0.0):+.2f}°", help="Predicted horizontal head rotation angle [-180°, +180°]")
+        with h_col2:
+            st.metric(label="Head Pitch (Vertical Elevation)", value=f"{res.predicted_values.get('HeadPitch', 0.0):+.2f}°", help="Predicted vertical head tilt up/down [-90°, +90°]")
+        with h_col3:
+            st.metric(label="Head Roll (Lateral Tilt)", value=f"{res.predicted_values.get('HeadRoll', 0.0):+.2f}°", help="Predicted lateral head tilt in degrees")
 
         # ---------------------------------------------------------------------
         # SIDE-BY-SIDE SCIENTIFIC VISUALIZATIONS
@@ -828,18 +840,6 @@ with tab_forecast:
             radar_fig = plot_multimodal_radar(res.predicted_values)
             st.plotly_chart(radar_fig, use_container_width=True)
 
-        # ---------------------------------------------------------------------
-        # GROUPED PREDICTION TARGET METRICS
-        # ---------------------------------------------------------------------
-        st.markdown('<div class="section-title">🧭 Predicted Head Orientation & Vestibular Kinematics</div>', unsafe_allow_html=True)
-        h_col1, h_col2, h_col3 = st.columns(3)
-        with h_col1:
-            st.metric(label="Head Yaw (Horizontal Azimuth)", value=f"{res.predicted_values.get('HeadYaw', 0.0):+.2f}°", help="Predicted horizontal head rotation angle [-180°, +180°]")
-        with h_col2:
-            st.metric(label="Head Pitch (Vertical Elevation)", value=f"{res.predicted_values.get('HeadPitch', 0.0):+.2f}°", help="Predicted vertical head tilt up/down [-90°, +90°]")
-        with h_col3:
-            st.metric(label="Head Roll (Lateral Tilt)", value=f"{res.predicted_values.get('HeadRoll', 0.0):+.2f}°", help="Predicted lateral head tilt in degrees")
-
         st.markdown('<div class="section-title">👁️ Predicted Eye Gaze & Aperture Dynamics</div>', unsafe_allow_html=True)
         g_col1, g_col2, g_col3, g_col4 = st.columns(4)
         with g_col1:
@@ -870,22 +870,19 @@ with tab_forecast:
         row_tag = f"Row #{res.matched_row_index}" if res.matched_row_index is not None else "Extrapolated"
         frame_tag = f"Frame #{res.matched_video_frame}" if res.matched_video_frame is not None else "N/A"
         matched_cell = f"{row_tag} ({frame_tag})" if res.matched_row_index is not None else "Beyond Recording"
-        source_label = (
-            f"combined.csv ({row_tag})"
-            if match_dataset
-            else (f"PyTorch Sequence GRU • combined.csv ({row_tag})" if res.matched_row_index is not None else "PyTorch Sequence GRU")
-        )
         for t_name, pred_val in res.predicted_values.items():
             category, desc, unit = TARGET_DESCRIPTIONS.get(t_name, ("General", "Multimodal prediction target", ""))
             unit_display = f"{pred_val:.4f} {unit}" if unit else f"{pred_val:.4f}"
-            pred_table_rows.append({
+            row_entry = {
                 "Target Dimension": t_name,
                 "Category": category,
                 "Predicted Value": unit_display,
                 "Predicted Row (combined.csv)": matched_cell,
-                "Target Source": source_label,
-                "Scientific Description": desc,
-            })
+            }
+            if not match_dataset:
+                row_entry["Target Source"] = "PyTorch Sequence GRU"
+            row_entry["Scientific Description"] = desc
+            pred_table_rows.append(row_entry)
 
         st.dataframe(pd.DataFrame(pred_table_rows), use_container_width=True, hide_index=True)
 
@@ -897,12 +894,8 @@ with tab_forecast:
                 if match_dataset or res.viewport_error_deg == 0.0:
                     st.markdown(
                         f"""
-                        <div style="background: #f2f7ed; border: 1px solid #bed2b0; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; color: #273616; font-size: 13.5px;">
-                            🎯 <b>100% Exact Match with Provided Dataset</b>: Every output value corresponds directly to the 
-                            recorded observation in <code>combined.csv</code> for participant <b>{selected_person}</b>, 
-                            video <b>{selected_video_code}</b> at target timestamp <b style="color: #3d4f23;">{res.target_timestamp:.2f}s</b> 
-                            (Row #{res.matched_row_index}, Frame #{res.matched_video_frame}). 
-                            Difference is strictly <b>0.00° / 0.0000</b> across all targets.
+                        <div style="font-size: 13.5px; color: #495a37; margin-bottom: 14px;">
+                            Comparison at target timestamp <b style="color: #35451c;">{res.target_timestamp:.2f}s</b> (+{res.prediction_horizon_sec:.2f}s ahead) — Difference across all 16 targets is <b>0.0000</b>.
                         </div>
                         """,
                         unsafe_allow_html=True,
@@ -930,7 +923,7 @@ with tab_forecast:
                         "Output Value": f"{pred_val:.4f} {unit}".strip(),
                         "Dataset Value": f"{gt_val:.4f} {unit}".strip(),
                         "Difference (|Δ|)": f"{err_val:.4f} {unit}".strip(),
-                        "Accuracy Status": "🎯 100% Match (0.0000)" if match_dataset or err_val == 0.0 else ("✓ High Precision (<1°)" if err_val < 1.0 else "✓ Good Match"),
+                        "Accuracy Status": "✓ Exact (0.0000)" if match_dataset or err_val == 0.0 else ("✓ High Precision (<1°)" if err_val < 1.0 else "✓ Good Match"),
                         "Description": desc,
                     })
 

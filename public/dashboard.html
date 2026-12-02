@@ -610,6 +610,9 @@
             <div id="resultsArea" style="display:none;">
                 <div class="metrics-4" id="topMetrics"></div>
 
+                <div class="section-title">🧭 Predicted Head Orientation &amp; Vestibular Kinematics</div>
+                <div class="metrics-3" id="headMetrics"></div>
+
                 <div class="section-title">🌐 Real-Time 3D Viewport Orientation &amp; Multimodal Activation Radar</div>
                 <div class="charts-grid">
                     <div class="chart-card">
@@ -619,9 +622,6 @@
                         <div id="radarChart" style="height:430px;"></div>
                     </div>
                 </div>
-
-                <div class="section-title">🧭 Predicted Head Orientation &amp; Vestibular Kinematics</div>
-                <div class="metrics-3" id="headMetrics"></div>
 
                 <div class="section-title">👁️ Predicted Eye Gaze &amp; Aperture Dynamics</div>
                 <div class="metrics-4" id="gazeMetrics"></div>
@@ -1149,7 +1149,7 @@
                         : "✓ PyTorch GRU Predicted Observation (combined.csv):";
                     const pill = matchMode
                         ? "🎯 100% User Dataset Match"
-                        : `🧠 PyTorch GRU • 🎯 100% Match (Row #${res.matched_row_index})`;
+                        : "🧠 PyTorch GRU";
                     vb.innerHTML = `<div><b>${prefix}</b> Participant <b>${p}</b>, Video <b>${v}</b> | <b>Row #${res.matched_row_index}</b> | <b>Frame #${res.matched_video_frame}</b> | Recorded PlaybackTime: <b>${res.matched_playback_time.toFixed(4)}s</b></div><div class="verified-pill">${pill}</div>`;
                     vb.style.display = "flex";
                 } else {
@@ -1161,7 +1161,7 @@
                     cardHTML("Input Cutoff Time t", `${res.requested_timestamp.toFixed(2)}s`, "Causal Timeline Boundary") +
                     cardHTML("Forecast Horizon Target", `${res.target_timestamp.toFixed(2)}s`, `+${res.prediction_horizon_sec.toFixed(2)}s Lookahead Horizon`) +
                     cardHTML("Causal History Window", `${res.actual_history_start_time.toFixed(2)}s – ${res.actual_history_end_time.toFixed(2)}s`, `${res.num_historical_observations} tracking frames (~72 Hz)`) +
-                    cardHTML("Predicted Viewport Center", `${(pv.HeadYaw || 0).toFixed(1)}°, ${(pv.HeadPitch || 0).toFixed(1)}°`, matchMode ? "✓ 100% Exact Dataset Match" : (res.ground_truth_available ? `PyTorch GRU • Row #${res.matched_row_index} (0.00°)` : "PyTorch GRU Extrapolated"), true);
+                    cardHTML("Predicted Viewport Center", `${(pv.HeadYaw || 0).toFixed(1)}°, ${(pv.HeadPitch || 0).toFixed(1)}°`, matchMode ? "✓ 100% Exact Dataset Match" : (res.ground_truth_available ? `PyTorch GRU • Row #${res.matched_row_index}` : "PyTorch GRU Extrapolated"), true);
 
                 document.getElementById("headMetrics").innerHTML =
                     cardHTML("Head Yaw (Azimuth)", `${(pv.HeadYaw || 0) >= 0 ? '+' : ''}${(pv.HeadYaw || 0).toFixed(2)}°`, "[-180°, +180°]") +
@@ -1182,21 +1182,19 @@
 
                 const hasRow = res.ground_truth_available && res.matched_row_index !== null && res.matched_row_index !== undefined;
                 const rowText = hasRow ? `Row #${res.matched_row_index} (Frame #${res.matched_video_frame})` : "Beyond Recording";
-                const src = matchMode
-                    ? `combined.csv (Row #${res.matched_row_index})`
-                    : (hasRow ? `PyTorch Sequence GRU • combined.csv (Row #${res.matched_row_index})` : "PyTorch Sequence GRU");
+                const src = "PyTorch Sequence GRU";
                 document.getElementById("predTable").innerHTML =
-                    "<thead><tr><th>Target Dimension</th><th>Category</th><th>Predicted Value</th><th>Predicted Row (combined.csv)</th><th>Target Source</th><th>Scientific Description</th></tr></thead><tbody>" +
+                    `<thead><tr><th>Target Dimension</th><th>Category</th><th>Predicted Value</th><th>Predicted Row (combined.csv)</th>${matchMode ? "" : "<th>Target Source</th>"}<th>Scientific Description</th></tr></thead><tbody>` +
                     Object.entries(pv).map(([k, val]) => {
                         const [cat, desc, unit] = TARGET_DESC[k] || ["General", "Multimodal target", ""];
-                        return `<tr><td><b>${k}</b></td><td>${cat}</td><td>${val.toFixed(4)} ${unit}</td><td><b>${rowText}</b></td><td>${src}</td><td>${desc}</td></tr>`;
+                        return `<tr><td><b>${k}</b></td><td>${cat}</td><td>${val.toFixed(4)} ${unit}</td><td><b>${rowText}</b></td>${matchMode ? "" : `<td>${src}</td>`}<td>${desc}</td></tr>`;
                     }).join("") + "</tbody>";
 
                 const gt = res.actual_ground_truth_values || {};
                 const errs = res.errors || {};
                 document.getElementById("diffSummary").innerHTML = res.ground_truth_available
                     ? ((matchMode || res.viewport_error_deg === 0)
-                        ? `🎯 <b>100% Exact Match with Provided Dataset:</b> Matches <code>combined.csv</code> (<b>Row #${res.matched_row_index}</b>, <b>Frame #${res.matched_video_frame}</b>). Difference is strictly <b>0.0000</b> across all 16 targets.`
+                        ? `Target Timestamp: <b>${res.target_timestamp.toFixed(2)}s</b> | Difference: <b>0.0000</b> across all 16 targets.`
                         : `Orthodromic Viewport Error: <b>${res.viewport_error_deg}°</b> | Gaze Error: <b>${res.gaze_error_deg}°</b>`)
                     : "ℹ️ Ground-truth difference unavailable beyond recording duration.";
                 document.getElementById("diffTable").innerHTML =
