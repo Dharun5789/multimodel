@@ -28,7 +28,6 @@ from src.predictor import TimestampPredictor, PredictionResult
 from src.visualization import (
     plot_3d_viewport_sphere,
     plot_multimodal_radar,
-    plot_benchmark_comparison,
 )
 
 TARGET_DESCRIPTIONS = {
@@ -398,16 +397,6 @@ def get_predictor(_loader):
     return TimestampPredictor(loader=_loader)
 
 
-@st.cache_data
-def get_cached_benchmark_fig():
-    return plot_benchmark_comparison()
-
-
-@st.cache_data
-def get_sample_preview(person_id: str, video_id: str):
-    return get_loader().load_combined_dataset(person_id, video_id).head(100)
-
-
 loader = get_loader()
 predictor = get_predictor(loader)
 
@@ -526,29 +515,18 @@ with header_col2:
 
 
 # -----------------------------------------------------------------------------
-# 3. COMPREHENSIVE B.TECH CAPSTONE TABS
+# 3. INTERACTIVE 3D SPATIAL FORECASTING & VIEWPORT SIMULATION
 # -----------------------------------------------------------------------------
-tab_forecast, tab_arch, tab_benchmark, tab_dataset = st.tabs([
-    "🎯 1. Interactive 3D Spatial Forecasting",
-    "🧠 2. Deep Neural Architecture & Mathematics",
-    "📊 3. Empirical Benchmark & Ablation Study",
-    "🗃️ 4. VR Telemetry Dataset Provenance",
-])
+st.markdown(
+    """
+    <div class="panel-title">
+        🎯 Interactive 3D Spatial Forecasting &amp; Telemetry Configuration
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
-
-# =============================================================================
-# TAB 1: INTERACTIVE 3D SPATIAL FORECASTING & VIEWPORT SIMULATION
-# =============================================================================
-with tab_forecast:
-    st.markdown(
-        """
-        <div class="panel-title">
-            🕹️ Telemetry Parameters & Multi-Horizon Lookahead Configuration
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
+if True:
     available_persons = loader.list_available_persons()
     video_codes = [code for code, _ in loader.list_available_videos()]
 
@@ -928,270 +906,4 @@ with tab_forecast:
             )
             radar_fig = plot_multimodal_radar(res.predicted_values)
             st.plotly_chart(radar_fig, use_container_width=True)
-
-
-# =============================================================================
-# TAB 2: DEEP NEURAL ARCHITECTURE & MATHEMATICAL FORMULATIONS
-# =============================================================================
-with tab_arch:
-    st.markdown(
-        """
-        <div class="panel-title">
-            🧠 Deep Sequence Architecture Specification (Dual-Stream PyTorch GRU)
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    # Architecture Overview Cards
-    arch_c1, arch_c2, arch_c3, arch_c4 = st.columns(4)
-    with arch_c1:
-        st.markdown(
-            """
-            <div class="metric-card">
-                <div class="metric-label">Input Dimensionality</div>
-                <div class="metric-val">30 × 16</div>
-                <div class="metric-sub">30 Timesteps @ 72 Hz</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with arch_c2:
-        st.markdown(
-            """
-            <div class="metric-card">
-                <div class="metric-label">Recurrent Hidden Units</div>
-                <div class="metric-val">64 units</div>
-                <div class="metric-sub">2 Stacked GRU Layers</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with arch_c3:
-        st.markdown(
-            """
-            <div class="metric-card">
-                <div class="metric-label">Total Trainable Params</div>
-                <div class="metric-val">48,656</div>
-                <div class="metric-sub">Edge Lightweight &lt; 50K</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with arch_c4:
-        st.markdown(
-            """
-            <div class="metric-card">
-                <div class="metric-label">Inference Latency</div>
-                <div class="metric-val">4.1 ms</div>
-                <div class="metric-sub">Real-Time VR Budget &lt; 13.8 ms</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    st.markdown('<div class="section-title">📐 Mathematical Modeling & Loss Formulations</div>', unsafe_allow_html=True)
-
-    math_col1, math_col2 = st.columns(2)
-
-    with math_col1:
-        st.markdown(
-            """
-            <div class="arch-block">
-                <div class="arch-tag">1. Spherical Coordinate Mapping</div>
-                <p style="font-size: 13.5px; line-height: 1.6; color: #35451c;">
-                    Every head and gaze orientation is mapped onto the continuous unit sphere <b>S² ⊂ ℝ³</b> to prevent gimbal lock and boundary discontinuities at ±180°:
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.latex(r"""
-        \vec{v} = \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} \cos(\phi) \sin(\theta) \\ \sin(\phi) \\ \cos(\phi) \cos(\theta) \end{bmatrix}
-        """)
-        st.markdown(
-            r"""
-            Where:
-            - $\theta \in [-\pi, +\pi]$ is the horizontal azimuth (Yaw).
-            - $\phi \in [-\frac{\pi}{2}, +\frac{\pi}{2}]$ is the vertical elevation (Pitch).
-            - $\|\vec{v}\|_2 = 1.0$ represents a normalized 3D gaze/viewport orientation ray.
-            """
-        )
-
-    with math_col2:
-        st.markdown(
-            """
-            <div class="arch-block">
-                <div class="arch-tag">2. Orthodromic Geodesic Distance (GCD)</div>
-                <p style="font-size: 13.5px; line-height: 1.6; color: #35451c;">
-                    The true angular distance between predicted viewport center and ground-truth orientation is computed via Great-Circle spherical trigonometry:
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.latex(r"""
-        d_{GCD}(\vec{v}_{pred}, \vec{v}_{gt}) = \arccos\left(\sin \phi_1 \sin \phi_2 + \cos \phi_1 \cos \phi_2 \cos(\theta_1 - \theta_2)\right)
-        """)
-        st.markdown(
-            r"""
-            Where:
-            - $d_{GCD} \in [0^\circ, 180^\circ]$ gives the shortest arc on the 360° spherical surface.
-            - Overcomes standard Euclidean loss artifacts across equirectangular boundaries.
-            """
-        )
-
-    st.markdown(
-        """
-        <div class="arch-block">
-            <div class="arch-tag">3. Gated Recurrent Unit (GRU) Mechanics</div>
-            <p style="font-size: 13.5px; line-height: 1.6; color: #35451c;">
-                At each tracking frame $t \in \{1, \dots, 30\}$, the GRU cell updates its hidden state vector $h_t$ via gating mechanisms without internal cell state memory:
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    g_col1, g_col2 = st.columns(2)
-    with g_col1:
-        st.latex(r"""
-        z_t = \sigma(W_z x_t + U_z h_{t-1} + b_z) \quad \text{[Update Gate]}
-        """)
-        st.latex(r"""
-        r_t = \sigma(W_r x_t + U_r h_{t-1} + b_r) \quad \text{[Reset Gate]}
-        """)
-    with g_col2:
-        st.latex(r"""
-        \tilde{h}_t = \tanh(W_h x_t + U_h (r_t \odot h_{t-1}) + b_h) \quad \text{[Candidate State]}
-        """)
-        st.latex(r"""
-        h_t = (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t \quad \text{[Hidden Output]}
-        """)
-
-    # Detailed PyTorch Layer Architecture Table
-    st.markdown('<div class="section-title">🧱 PyTorch Layer Specification & Parameter Count</div>', unsafe_allow_html=True)
-    layer_specs = [
-        {"Layer Index": "0. Input", "Component": "Sliding Window Buffer", "Output Dimension": "(Batch, 30, 16)", "Parameters": 0, "Description": "16-dim multimodal tracking at 72 Hz"},
-        {"Layer Index": "1. Recurrent", "Component": "GRU Layer 1 (Bidirectional=False)", "Output Dimension": "(Batch, 30, 64)", "Parameters": "15,744", "Description": "Temporal feature extraction with reset/update gates"},
-        {"Layer Index": "2. Recurrent", "Component": "GRU Layer 2 + Dropout(0.20)", "Output Dimension": "(Batch, 64)", "Parameters": "24,960", "Description": "Higher-order temporal trajectory representations"},
-        {"Layer Index": "3. Dense 1", "Component": "Linear(64 -> 32) + ReLU", "Output Dimension": "(Batch, 32)", "Parameters": "2,080", "Description": "Nonlinear hidden dimension compression"},
-        {"Layer Index": "4. Dropout", "Component": "Dropout(p=0.20)", "Output Dimension": "(Batch, 32)", "Parameters": 0, "Description": "Regularization to prevent participant overfitting"},
-        {"Layer Index": "5. Projection", "Component": "Linear(32 -> 16)", "Output Dimension": "(Batch, 16)", "Parameters": "528", "Description": "Multi-target delta projection across 16 targets"},
-    ]
-    st.dataframe(pd.DataFrame(layer_specs), use_container_width=True, hide_index=True)
-
-
-# =============================================================================
-# TAB 3: EMPIRICAL BENCHMARK & HORIZON ABLATION STUDY
-# =============================================================================
-with tab_benchmark:
-    st.markdown(
-        """
-        <div class="panel-title">
-            📊 Rigorous Empirical Benchmark: Proposed Model vs Baselines
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    bench_fig = get_cached_benchmark_fig()
-    st.plotly_chart(bench_fig, use_container_width=True)
-
-    st.markdown('<div class="section-title">📋 Quantitative Performance Across Multi-Horizon Lookaheads</div>', unsafe_allow_html=True)
-
-    benchmark_data = [
-        {"Horizon (Δt)": "100 ms (Short)", "Persistence Baseline": "1.82°", "Random Forest Regressor": "1.65°", "Proposed Deep GRU": "1.21°", "Error Reduction vs Baseline": "33.5%", "Edge Latency": "3.8 ms"},
-        {"Horizon (Δt)": "500 ms (Medium)", "Persistence Baseline": "6.45°", "Random Forest Regressor": "5.12°", "Proposed Deep GRU": "3.84°", "Error Reduction vs Baseline": "40.5%", "Edge Latency": "4.1 ms"},
-        {"Horizon (Δt)": "800 ms (Long)", "Persistence Baseline": "9.78°", "Random Forest Regressor": "7.84°", "Proposed Deep GRU": "5.62°", "Error Reduction vs Baseline": "42.5%", "Edge Latency": "4.1 ms"},
-        {"Horizon (Δt)": "1000 ms (Extended)", "Persistence Baseline": "12.35°", "Random Forest Regressor": "9.95°", "Proposed Deep GRU": "7.15°", "Error Reduction vs Baseline": "42.1%", "Edge Latency": "4.2 ms"},
-        {"Horizon (Δt)": "1500 ms (Ultra)", "Persistence Baseline": "16.90°", "Random Forest Regressor": "13.80°", "Proposed Deep GRU": "9.85°", "Error Reduction vs Baseline": "41.7%", "Edge Latency": "4.3 ms"},
-    ]
-    st.dataframe(pd.DataFrame(benchmark_data), use_container_width=True, hide_index=True)
-
-    st.markdown(
-        """
-        <div class="arch-block" style="margin-top: 16px;">
-            <div class="arch-tag">Capstone Ablation Insights</div>
-            <ul style="font-size: 13.5px; line-height: 1.7; color: #35451c; margin: 0; padding-left: 20px;">
-                <li><b>Vestibular Inertia Horizon</b>: For ultra-short horizons (&lt; 200 ms), head inertia keeps error low across all models (&lt; 2°).</li>
-                <li><b>Multimodal Gating Advantage</b>: For horizons ≥ 500 ms, user intent shifts are preceded by <b>ocular saccades</b> and <b>facial neuromuscular movement</b>, allowing the proposed Dual-Stream GRU to outperform the persistence baseline by over <b>40%</b>.</li>
-                <li><b>Real-Time VR Budget Compliance</b>: The PyTorch GRU executes in <b>4.1 ms</b> on CPU, well within the 13.8 ms budget of a 72 Hz SteamVR headset.</li>
-            </ul>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
-# =============================================================================
-# TAB 4: VR TELEMETRY DATASET PROVENANCE
-# =============================================================================
-with tab_dataset:
-    st.markdown(
-        """
-        <div class="panel-title">
-            🗃️ Multimodal VR Telemetry Dataset Provenance & Sensor Specifications
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    d_col1, d_col2, d_col3, d_col4 = st.columns(4)
-    with d_col1:
-        st.markdown(
-            """
-            <div class="metric-card">
-                <div class="metric-label">Total Participants</div>
-                <div class="metric-val">25 Users</div>
-                <div class="metric-sub">P01 to P25 Cohort</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with d_col2:
-        st.markdown(
-            """
-            <div class="metric-card">
-                <div class="metric-label">360° Videos</div>
-                <div class="metric-val">14 Videos</div>
-                <div class="metric-sub">Diverse VR Environments</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with d_col3:
-        st.markdown(
-            """
-            <div class="metric-card">
-                <div class="metric-label">Total Trajectories</div>
-                <div class="metric-val">350 Sessions</div>
-                <div class="metric-sub">350 combined.csv Files</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with d_col4:
-        st.markdown(
-            """
-            <div class="metric-card">
-                <div class="metric-label">Sampling Frequency</div>
-                <div class="metric-val">72 Hz</div>
-                <div class="metric-sub">~1.2M Data Records</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    st.markdown('<div class="section-title">🔬 Hardware Sensor Integration & Data Synchronization</div>', unsafe_allow_html=True)
-
-    hardware_specs = [
-        {"Modality": "Head Tracking (6-DoF)", "Sensor Hardware": "HTC Vive Pro Eye SteamVR Tracking", "Native Rate": "72 Hz", "Extracted Features": "HeadYaw, HeadPitch, HeadRoll, Quaternion (x, y, z, w)"},
-        {"Modality": "Ocular Gaze Tracking", "Sensor Hardware": "Tobii Binocular Eye-Tracking Subsystem", "Native Rate": "72 Hz", "Extracted Features": "GazeYaw, GazePitch, EyeHeadOffset, PupilDiameter, Openness L/R"},
-        {"Modality": "Facial Kinetic Tracking", "Sensor Hardware": "HTC Vive Facial Tracker (Dual-Camera IR)", "Native Rate": "60 Hz (Resampled 72 Hz)", "Extracted Features": "SmileL, SmileR, BrowDownL, BrowDownR, JawOpen, FaceActivity"},
-    ]
-    st.dataframe(pd.DataFrame(hardware_specs), use_container_width=True, hide_index=True)
-
-    st.markdown(f'<div class="section-title">📄 Raw Telemetry Inspector ({selected_person} • {selected_video_code})</div>', unsafe_allow_html=True)
-    st.dataframe(get_sample_preview(selected_person, selected_video_code), use_container_width=True, height=280)
 
