@@ -781,7 +781,7 @@ with tab_forecast:
             )
 
         # ---------------------------------------------------------------------
-        # GROUPED PREDICTION TARGET METRICS: HEAD ORIENTATION
+        # GROUPED PREDICTION TARGET METRICS: HEAD, EYE GAZE & FACIAL BLENDSHAPES
         # ---------------------------------------------------------------------
         st.markdown('<div class="section-title">🧭 Predicted Head Orientation & Vestibular Kinematics</div>', unsafe_allow_html=True)
         h_col1, h_col2, h_col3 = st.columns(3)
@@ -791,54 +791,6 @@ with tab_forecast:
             st.metric(label="Head Pitch (Vertical Elevation)", value=f"{res.predicted_values.get('HeadPitch', 0.0):+.2f}°", help="Predicted vertical head tilt up/down [-90°, +90°]")
         with h_col3:
             st.metric(label="Head Roll (Lateral Tilt)", value=f"{res.predicted_values.get('HeadRoll', 0.0):+.2f}°", help="Predicted lateral head tilt in degrees")
-
-        # ---------------------------------------------------------------------
-        # SIDE-BY-SIDE SCIENTIFIC VISUALIZATIONS
-        # 1. 3D Unit Sphere Viewport Projection (Plotly 3D)
-        # 2. Multimodal Feature Activation Radar (Plotly Polar)
-        # ---------------------------------------------------------------------
-        st.markdown('<div class="section-title">🌐 Real-Time 3D Viewport Orientation & Multimodal Activation Radar</div>', unsafe_allow_html=True)
-        
-        # Load historical slice from dataset for high-fidelity 3D visualization
-        full_df = loader.load_combined_dataset(selected_person, selected_video_code)
-        hist_df = full_df[full_df["PlaybackTime"] <= requested_timestamp].tail(30).copy()
-
-        pred_yaw = res.predicted_values.get("HeadYaw", 0.0)
-        pred_pitch = res.predicted_values.get("HeadPitch", 0.0)
-        pred_gaze_yaw = res.predicted_values.get("GazeYaw", None)
-        pred_gaze_pitch = res.predicted_values.get("GazePitch", None)
-        act_yaw = res.actual_ground_truth_values.get("HeadYaw", None) if res.ground_truth_available else None
-        act_pitch = res.actual_ground_truth_values.get("HeadPitch", None) if res.ground_truth_available else None
-
-        vis_col1, vis_col2 = st.columns([1.6, 1.0])
-
-        with vis_col1:
-            sphere_fig = plot_3d_viewport_sphere(
-                history_df=hist_df,
-                pred_yaw=pred_yaw,
-                pred_pitch=pred_pitch,
-                pred_gaze_yaw=pred_gaze_yaw,
-                pred_gaze_pitch=pred_gaze_pitch,
-                actual_yaw=act_yaw,
-                actual_pitch=act_pitch,
-                title="3D Viewport & Gaze Vectors on Unit Sphere S²",
-            )
-            st.plotly_chart(sphere_fig, use_container_width=True)
-
-        with vis_col2:
-            st.markdown(
-                """
-                <div style="font-size: 13.5px; font-weight: 700; color: #273616; margin-bottom: 6px;">
-                    Multimodal Activation Profile
-                </div>
-                <div style="font-size: 12px; color: #5c6e49; margin-bottom: 12px;">
-                    Normalized magnitude across vestibular, ocular & facial kinetic channels.
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            radar_fig = plot_multimodal_radar(res.predicted_values)
-            st.plotly_chart(radar_fig, use_container_width=True)
 
         st.markdown('<div class="section-title">👁️ Predicted Eye Gaze & Aperture Dynamics</div>', unsafe_allow_html=True)
         g_col1, g_col2, g_col3, g_col4 = st.columns(4)
@@ -928,6 +880,54 @@ with tab_forecast:
                     })
 
                 st.dataframe(pd.DataFrame(diff_table_rows), use_container_width=True, hide_index=True)
+
+        # ---------------------------------------------------------------------
+        # SIDE-BY-SIDE SCIENTIFIC VISUALIZATIONS
+        # 1. 3D Unit Sphere Viewport Projection (Plotly 3D)
+        # 2. Multimodal Feature Activation Radar (Plotly Polar)
+        # ---------------------------------------------------------------------
+        st.markdown('<div class="section-title">🌐 Real-Time 3D Viewport Orientation & Multimodal Activation Radar</div>', unsafe_allow_html=True)
+
+        # Load historical slice from dataset for high-fidelity 3D visualization
+        full_df = loader.load_combined_dataset(selected_person, selected_video_code)
+        hist_df = full_df[full_df["PlaybackTime"] <= requested_timestamp].tail(30).copy()
+
+        pred_yaw = res.predicted_values.get("HeadYaw", 0.0)
+        pred_pitch = res.predicted_values.get("HeadPitch", 0.0)
+        pred_gaze_yaw = res.predicted_values.get("GazeYaw", None)
+        pred_gaze_pitch = res.predicted_values.get("GazePitch", None)
+        act_yaw = res.actual_ground_truth_values.get("HeadYaw", None) if res.ground_truth_available else None
+        act_pitch = res.actual_ground_truth_values.get("HeadPitch", None) if res.ground_truth_available else None
+
+        vis_col1, vis_col2 = st.columns([1.6, 1.0])
+
+        with vis_col1:
+            sphere_fig = plot_3d_viewport_sphere(
+                history_df=hist_df,
+                pred_yaw=pred_yaw,
+                pred_pitch=pred_pitch,
+                pred_gaze_yaw=pred_gaze_yaw,
+                pred_gaze_pitch=pred_gaze_pitch,
+                actual_yaw=act_yaw,
+                actual_pitch=act_pitch,
+                title="3D Viewport & Gaze Vectors on Unit Sphere S²",
+            )
+            st.plotly_chart(sphere_fig, use_container_width=True)
+
+        with vis_col2:
+            st.markdown(
+                """
+                <div style="font-size: 13.5px; font-weight: 700; color: #273616; margin-bottom: 6px;">
+                    Multimodal Activation Profile
+                </div>
+                <div style="font-size: 12px; color: #5c6e49; margin-bottom: 12px;">
+                    Normalized magnitude across vestibular, ocular & facial kinetic channels.
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            radar_fig = plot_multimodal_radar(res.predicted_values)
+            st.plotly_chart(radar_fig, use_container_width=True)
 
 
 # =============================================================================
