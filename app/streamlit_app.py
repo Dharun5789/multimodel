@@ -786,31 +786,31 @@ with tab_forecast:
         st.markdown('<div class="section-title">🧭 Predicted Head Orientation & Vestibular Kinematics</div>', unsafe_allow_html=True)
         h_col1, h_col2, h_col3 = st.columns(3)
         with h_col1:
-            st.metric(label="Head Yaw (Horizontal Azimuth)", value=f"{res.predicted_values.get('HeadYaw', 0.0):+.2f}°", help="Predicted horizontal head rotation angle [-180°, +180°]")
+            st.metric(label="Head Yaw (Horizontal Azimuth)", value=f"{res.predicted_values.get('HeadYaw', 0.0):.4f}°", help="Predicted horizontal head rotation angle [-180°, +180°]")
         with h_col2:
-            st.metric(label="Head Pitch (Vertical Elevation)", value=f"{res.predicted_values.get('HeadPitch', 0.0):+.2f}°", help="Predicted vertical head tilt up/down [-90°, +90°]")
+            st.metric(label="Head Pitch (Vertical Elevation)", value=f"{res.predicted_values.get('HeadPitch', 0.0):.4f}°", help="Predicted vertical head tilt up/down [-90°, +90°]")
         with h_col3:
-            st.metric(label="Head Roll (Lateral Tilt)", value=f"{res.predicted_values.get('HeadRoll', 0.0):+.2f}°", help="Predicted lateral head tilt in degrees")
+            st.metric(label="Head Roll (Lateral Tilt)", value=f"{res.predicted_values.get('HeadRoll', 0.0):.4f}°", help="Predicted lateral head tilt in degrees")
 
         st.markdown('<div class="section-title">👁️ Predicted Eye Gaze & Aperture Dynamics</div>', unsafe_allow_html=True)
         g_col1, g_col2, g_col3, g_col4 = st.columns(4)
         with g_col1:
-            st.metric(label="Gaze Yaw (World Azimuth)", value=f"{res.predicted_values.get('GazeYaw', 0.0):+.2f}°", help="Predicted horizontal eye gaze direction")
+            st.metric(label="Gaze Yaw (World Azimuth)", value=f"{res.predicted_values.get('GazeYaw', 0.0):.4f}°", help="Predicted horizontal eye gaze direction")
         with g_col2:
-            st.metric(label="Gaze Pitch (World Elevation)", value=f"{res.predicted_values.get('GazePitch', 0.0):+.2f}°", help="Predicted vertical eye gaze direction")
+            st.metric(label="Gaze Pitch (World Elevation)", value=f"{res.predicted_values.get('GazePitch', 0.0):.4f}°", help="Predicted vertical eye gaze direction")
         with g_col3:
-            st.metric(label="Eye-Head Offset Angle", value=f"{res.predicted_values.get('EyeHeadOffset', 0.0):.2f}°", help="Angular deviation between eye gaze and head forward direction")
+            st.metric(label="Eye-Head Offset Angle", value=f"{res.predicted_values.get('EyeHeadOffset', 0.0):.4f}°", help="Angular deviation between eye gaze and head forward direction")
         with g_col4:
-            st.metric(label="Eye Openness (Left / Right)", value=f"{res.predicted_values.get('LeftOpenness', 1.0):.2f} / {res.predicted_values.get('RightOpenness', 1.0):.2f}", help="Predicted eyelid aperture (0.0 = closed, 1.0 = open)")
+            st.metric(label="Eye Openness (Left / Right)", value=f"{res.predicted_values.get('LeftOpenness', 1.0):.4f} / {res.predicted_values.get('RightOpenness', 1.0):.4f}", help="Predicted eyelid aperture (0.0 = closed, 1.0 = open)")
 
         st.markdown('<div class="section-title">😊 Predicted Facial Blendshapes & Neuromuscular Kinetics</div>', unsafe_allow_html=True)
         f_col1, f_col2, f_col3, f_col4 = st.columns(4)
         with f_col1:
-            st.metric(label="Smile Intensity (L / R)", value=f"{res.predicted_values.get('SmileL', 0.0):.3f} / {res.predicted_values.get('SmileR', 0.0):.3f}", help="Predicted lip corner pull intensity [0.0 - 1.0]")
+            st.metric(label="Smile Intensity (L / R)", value=f"{res.predicted_values.get('SmileL', 0.0):.4f} / {res.predicted_values.get('SmileR', 0.0):.4f}", help="Predicted lip corner pull intensity [0.0 - 1.0]")
         with f_col2:
-            st.metric(label="Brow Frown (L / R)", value=f"{res.predicted_values.get('BrowDownL', 0.0):.3f} / {res.predicted_values.get('BrowDownR', 0.0):.3f}", help="Predicted eyebrow furrow intensity [0.0 - 1.0]")
+            st.metric(label="Brow Frown (L / R)", value=f"{res.predicted_values.get('BrowDownL', 0.0):.4f} / {res.predicted_values.get('BrowDownR', 0.0):.4f}", help="Predicted eyebrow furrow intensity [0.0 - 1.0]")
         with f_col3:
-            st.metric(label="Jaw Opening", value=f"{res.predicted_values.get('JawOpen', 0.0):.3f}", help="Predicted mouth opening blendshape [0.0 - 1.0]")
+            st.metric(label="Jaw Opening", value=f"{res.predicted_values.get('JawOpen', 0.0):.4f}", help="Predicted mouth opening blendshape [0.0 - 1.0]")
         with f_col4:
             st.metric(label="Facial Activity Index", value=f"{res.predicted_values.get('FaceActivity', 0.0):.4f}", help="Composite facial expressive activity score")
 

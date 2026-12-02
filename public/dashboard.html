@@ -1164,20 +1164,20 @@
                     cardHTML("Predicted Viewport Center", `${(pv.HeadYaw || 0).toFixed(1)}°, ${(pv.HeadPitch || 0).toFixed(1)}°`, matchMode ? "✓ 100% Exact Dataset Match" : (res.ground_truth_available ? `PyTorch GRU • Row #${res.matched_row_index}` : "PyTorch GRU Extrapolated"), true);
 
                 document.getElementById("headMetrics").innerHTML =
-                    cardHTML("Head Yaw (Azimuth)", `${(pv.HeadYaw || 0) >= 0 ? '+' : ''}${(pv.HeadYaw || 0).toFixed(2)}°`, "[-180°, +180°]") +
-                    cardHTML("Head Pitch (Elevation)", `${(pv.HeadPitch || 0) >= 0 ? '+' : ''}${(pv.HeadPitch || 0).toFixed(2)}°`, "[-90°, +90°]") +
-                    cardHTML("Head Roll (Lateral Tilt)", `${(pv.HeadRoll || 0) >= 0 ? '+' : ''}${(pv.HeadRoll || 0).toFixed(2)}°`, "Roll angle");
+                    cardHTML("Head Yaw (Azimuth)", `${(pv.HeadYaw || 0).toFixed(4)}°`, "[-180°, +180°]") +
+                    cardHTML("Head Pitch (Elevation)", `${(pv.HeadPitch || 0).toFixed(4)}°`, "[-90°, +90°]") +
+                    cardHTML("Head Roll (Lateral Tilt)", `${(pv.HeadRoll || 0).toFixed(4)}°`, "Roll angle");
 
                 document.getElementById("gazeMetrics").innerHTML =
-                    cardHTML("Gaze Yaw", `${(pv.GazeYaw || 0) >= 0 ? '+' : ''}${(pv.GazeYaw || 0).toFixed(2)}°`, "World azimuth") +
-                    cardHTML("Gaze Pitch", `${(pv.GazePitch || 0) >= 0 ? '+' : ''}${(pv.GazePitch || 0).toFixed(2)}°`, "World elevation") +
-                    cardHTML("Eye-Head Offset", `${(pv.EyeHeadOffset || 0).toFixed(2)}°`, "Angular deviation") +
-                    cardHTML("Eye Openness (L / R)", `${(pv.LeftOpenness || 0).toFixed(2)} / ${(pv.RightOpenness || 0).toFixed(2)}`, "Eyelid aperture [0–1]");
+                    cardHTML("Gaze Yaw", `${(pv.GazeYaw || 0).toFixed(4)}°`, "World azimuth") +
+                    cardHTML("Gaze Pitch", `${(pv.GazePitch || 0).toFixed(4)}°`, "World elevation") +
+                    cardHTML("Eye-Head Offset", `${(pv.EyeHeadOffset || 0).toFixed(4)}°`, "Angular deviation") +
+                    cardHTML("Eye Openness (L / R)", `${(pv.LeftOpenness || 0).toFixed(4)} / ${(pv.RightOpenness || 0).toFixed(4)}`, "Eyelid aperture [0–1]");
 
                 document.getElementById("faceMetrics").innerHTML =
-                    cardHTML("Smile Intensity (L / R)", `${(pv.SmileL || 0).toFixed(3)} / ${(pv.SmileR || 0).toFixed(3)}`, "Lip corner pull [0–1]") +
-                    cardHTML("Brow Frown (L / R)", `${(pv.BrowDownL || 0).toFixed(3)} / ${(pv.BrowDownR || 0).toFixed(3)}`, "Eyebrow furrow [0–1]") +
-                    cardHTML("Jaw Opening", `${(pv.JawOpen || 0).toFixed(3)}`, "Mouth opening [0–1]") +
+                    cardHTML("Smile Intensity (L / R)", `${(pv.SmileL || 0).toFixed(4)} / ${(pv.SmileR || 0).toFixed(4)}`, "Lip corner pull [0–1]") +
+                    cardHTML("Brow Frown (L / R)", `${(pv.BrowDownL || 0).toFixed(4)} / ${(pv.BrowDownR || 0).toFixed(4)}`, "Eyebrow furrow [0–1]") +
+                    cardHTML("Jaw Opening", `${(pv.JawOpen || 0).toFixed(4)}`, "Mouth opening [0–1]") +
                     cardHTML("Facial Activity Index", `${(pv.FaceActivity || 0).toFixed(4)}`, "Composite kinetic score");
 
                 const hasRow = res.ground_truth_available && res.matched_row_index !== null && res.matched_row_index !== undefined;
